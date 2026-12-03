@@ -1,0 +1,44 @@
+/* Work's MR page: the test cases of the Insights topic this MR touches, as a QC checklist.
+   The topic comes from the local checkout of the MR's project (insights_for_repo). */
+window.__cdxPanels.slot("mr-extra", InsMrCases);
+function InsMrCases({ m, view, path, stamp }) {
+  const [all, setAll] = useState(false);
+  const repo = String(m.raw?.references?.full ?? "").split("!")[0];
+  const ins = useLoad(repo ? `ins-repo:${repo}` : "", () => invoke("insights_for_repo", { repo }));
+  const topics = useMemo(() => (ins.value?.exists ? insTopics(ins.value) : []), [ins.value]);
+  // The same request as the Changes tab, so opening it afterwards costs nothing.
+  const diffs = useLoad(topics.some(t => !t.other && t.cases.length) ? `mr-diffs:${stamp}` : "", () => getJson(glReq(view, `${path}/diffs?per_page=100`)));
+  const files = useMemo(() => (diffs.value ?? []).map(f => f.new_path || f.old_path), [diffs.value]);
+  const hits = useMemo(() => insMatchMr(topics, m, files).filter(h => h.topic.cases.length), [topics, m, files]);
+  if (!hits.length) return null;
+  const h = hits[0], t = h.topic;
+  // Cases the MR cites, else cases sharing a specific word with it, else the topic's Critical and High cases.
+  const how = h.exact.length ? "exact" : h.related.length ? "related" : "priority";
+  const picked = how === "exact" ? h.exact.slice().sort((a, b) => insPrioRank(a.priority) - insPrioRank(b.priority))
+    : how === "related" ? h.related : t.cases.filter(c => insPrioRank(c.priority) <= 1);
+  const why = [
+    h.exact.length && tx("cites {ids}", { ids: [...new Set(h.exact.flatMap(insReqIds))].slice(0, 3).join(", ") }),
+    h.files.length && tx("changes {n} files named {key}", { n: h.files.length, key: t.keys[0] }),
+    h.words.length && tx("mentions \"{word}\"", { word: h.words[0] }),
+  ].filter(Boolean).join(" · ");
+  const heading = `### ${tx("QC checklist")}: ${t.title} (${m.key})`;
+  return <section className="wk-section ins-mr">
+    <h3>{tx("Test cases from Insights")}<span className="wk-group-count">{picked.length}</span></h3>
+    <div className="ins-mr-card">
+      <div className="ins-mr-head"><Icon name="tasks" size={14} /><b>{t.title}</b></div>
+      <p className="wk-muted">{why}. {how === "exact" ? tx("{n} cases cover the requirements this MR cites.", { n: picked.length })
+        : how === "related" ? tx("{n} cases share words with this MR's title and files, of {total}.", { n: picked.length, total: t.cases.length })
+        : tx("{n} Critical and High cases of this topic, of {total}.", { n: picked.length, total: t.cases.length })}</p>
+      <ul className="ins-mr-list">{(all ? picked : picked.slice(0, 6)).map(c => <li key={c.id}>
+        <InsDot status={c.status} /><code className="ins-id">{c.id}</code><span className="ins-mr-title" title={c.title}>{c.title}</span><InsPrio p={c.priority} />
+      </li>)}</ul>
+      {picked.length > 6 && <button type="button" className="wk-linkbtn ins-mr-more" onClick={() => setAll(x => !x)}>{all ? tx("Show less") : tx("and {n} more", { n: picked.length - 6 })}</button>}
+      <div className="ins-row">
+        <InsCopy primary text={insChecklist(t, picked, heading)} label={tx("Copy QC checklist")} />
+        {how !== "exact" && picked.length < t.cases.length && <InsCopy text={insChecklist(t, t.cases, heading)} label={tx("Copy all {n}", { n: t.cases.length })} />}
+        <button type="button" className="wk-btn" onClick={() => insOpen(t.slug, "cases", h.exact[0]?.id)}><Icon name="external" size={14} />{tx("Open in Insights")}</button>
+      </div>
+      {hits.length > 1 && <p className="wk-muted">{tx("Also touches: {topics}", { topics: hits.slice(1).map(x => x.topic.title).join(", ") })}</p>}
+    </div>
+  </section>;
+}

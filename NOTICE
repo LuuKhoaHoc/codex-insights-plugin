@@ -1,0 +1,15 @@
+Third-party code in dist/
+
+The bundles in dist/ are built (build/build.mjs) from this repository's sources together with
+files of omp-desktop's frontend. Each keeps its own license:
+
+- omp-desktop (https://github.com/apoc/omp-desktop), MIT License,
+  Copyright (c) 2026 Miroslav Drbal: i18n, icons, UI hooks, tracker data adapters,
+  and (Insights) the diagram card, Mermaid block renderer and Excalidraw-to-SVG converter.
+- React and ReactDOM 19 (https://react.dev), MIT License, Copyright (c) Meta Platforms, Inc. and affiliates.
+- marked (https://github.com/markedjs/marked), MIT License,
+  Copyright (c) 2018-2026 MarkedJS, Copyright (c) 2011-2018 Christopher Jeffrey.
+- Mermaid 12 (https://github.com/mermaid-js/mermaid, Insights only, dist/mermaid.js), MIT License,
+  Copyright (c) 2014-2026 Knut Sveidqvist and contributors.
+
+The MIT License text is in LICENSE.

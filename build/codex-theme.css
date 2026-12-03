@@ -1,0 +1,100 @@
+/* Re-skins the omp-desktop panels with Codex's own design tokens, so they follow
+   Codex's light/dark theme, accent colour, fonts and radii. Appended after the
+   scoped omp-desktop sheets, so these declarations win. */
+#cdx-root {
+  --font-sans: var(--default-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  --font-display: var(--font-sans);
+  --font-chat: var(--font-sans);
+  --font-mono: var(--font-code-family, ui-monospace, "SF Mono", Menlo, monospace);
+
+  --d-text: 0.875rem;
+  --d-text-sm: 0.8125rem;
+  --d-text-xs: 0.75rem;
+  --d-text-lg: 0.9375rem;
+  --d-leading: 1.5;
+  --d-row: 32px;
+
+  --r-1: 0.5rem;
+  --r-2: 0.625rem;
+  --r-3: 0.75rem;
+  --shadow-pop: var(--shadow-dropdown-overlay, 0 8px 16px -4px rgba(0, 0, 0, 0.4));
+  --shadow-card: none;
+  --shadow-window: var(--shadow-2xl, 0 16px 32px -8px rgba(0, 0, 0, 0.3));
+  --grain-opacity: 0;
+
+  --bg-app: var(--color-token-main-surface-primary);
+  --bg-window: var(--color-token-main-surface-primary);
+  --bg-surface: var(--color-token-main-surface-primary);
+  --bg-elevated: var(--color-token-bg-fog, color-mix(in srgb, currentColor 3%, transparent));
+  --bg-input: var(--color-token-main-surface-primary);
+  --bg-hover: var(--color-token-interactive-bg-secondary-hover);
+  --bg-active: var(--color-token-interactive-bg-secondary-selected);
+
+  --line: var(--color-token-border-default);
+  --line-soft: var(--color-token-border-light);
+  --line-bright: var(--color-token-border-heavy);
+
+  --fg: var(--color-token-text-primary);
+  --fg-2: var(--color-token-text-secondary);
+  --fg-3: var(--color-token-text-tertiary);
+  --fg-4: color-mix(in srgb, var(--color-token-text-tertiary) 70%, transparent);
+  --fg-5: color-mix(in srgb, var(--color-token-text-tertiary) 45%, transparent);
+
+  --accent: var(--codex-theme-accent-color, #339cff);
+  --accent-deep: color-mix(in srgb, var(--accent) 82%, #000);
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-glow: color-mix(in srgb, var(--accent) 40%, transparent);
+
+  --rose: var(--codex-data-color-red, #fa423e);
+  --amber: #e9a23b;
+  --lime: #10a37f;
+  --cyan: var(--color-token-charts-blue, #0285ff);
+  --magenta: #d86dc0;
+  --lilac: #9b87f5;
+
+  --diff-add-bg: color-mix(in srgb, var(--lime) 12%, transparent);
+  --diff-add-fg: var(--lime);
+  --diff-rm-bg: color-mix(in srgb, var(--rose) 10%, transparent);
+  --diff-rm-fg: var(--rose);
+
+  background: var(--color-token-main-surface-primary);
+  color: var(--color-token-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--d-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Buttons: ChatGPT style. Primary is the inverted pill, the rest are quiet. */
+#cdx-root .btn { height: 32px; padding: 0 12px; border-radius: 999px; font-size: var(--d-text-sm); font-weight: 500; }
+#cdx-root .btn.icon { width: 28px; height: 28px; padding: 0; }
+#cdx-root .btn.small { height: 28px; padding: 0 10px; }
+#cdx-root .btn.ghost { border-color: transparent; background: transparent; color: var(--fg-2); }
+#cdx-root .btn.ghost:hover, #cdx-root .btn.ghost[aria-pressed="true"] { background: var(--bg-hover); color: var(--fg); }
+#cdx-root .btn.primary,
+#cdx-root .btn.primary:hover {
+  background: var(--color-token-text-primary);
+  border-color: var(--color-token-text-primary);
+  color: var(--color-token-main-surface-primary);
+  border-radius: 999px;
+  font-weight: 500;
+}
+#cdx-root .btn.primary:hover { opacity: 0.86; }
+#cdx-root .btn.outlined { border-color: var(--line-bright); }
+
+/* Inputs */
+#cdx-root input[type="text"],
+#cdx-root input[type="search"],
+#cdx-root input:not([type]),
+#cdx-root select,
+#cdx-root textarea {
+  border-radius: var(--r-2);
+  border: 1px solid var(--color-token-input-border, var(--line-bright));
+  background: transparent;
+}
+#cdx-root input:focus-visible,
+#cdx-root select:focus-visible,
+#cdx-root textarea:focus-visible,
+#cdx-root .btn:focus-visible {
+  outline: 2px solid var(--color-token-focus-border, var(--accent));
+  outline-offset: 1px;
+}

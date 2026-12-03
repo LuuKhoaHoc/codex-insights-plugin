@@ -1,0 +1,38 @@
+{
+  "name": "codex-insights",
+  "version": "0.1.0",
+  "description": "A read-only Insights panel in Codex desktop: specs, test cases and diagrams per topic.",
+  "author": {
+    "name": "Luu Khoa Hoc",
+    "url": "https://github.com/LuuKhoaHoc"
+  },
+  "homepage": "https://github.com/LuuKhoaHoc/codex-insights-plugin",
+  "repository": "https://github.com/LuuKhoaHoc/codex-insights-plugin",
+  "license": "MIT",
+  "keywords": [
+    "insights",
+    "test-cases",
+    "traceability",
+    "diagrams",
+    "mermaid",
+    "qc"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Insights",
+    "shortDescription": "A read-only Insights panel in Codex desktop: specs, test cases and diagrams per topic.",
+    "longDescription": "Docks a panel on the right of Codex desktop that reads the open project's docs/insights folder and shows one dossier per topic: requirement-to-test-case-to-diagram traceability, test cases as a copyable QC checklist, Mermaid/SVG/Excalidraw diagrams drawn on demand, and a warning when commits changed the topic's code after it was written. Read-only. Includes the insights-files skill so agents write the files in the panel's format. Linux; needs the codex-panels runtime (scripts/install.sh).",
+    "developerName": "Luu Khoa Hoc",
+    "category": "Productivity",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://github.com/LuuKhoaHoc/codex-insights-plugin",
+    "defaultPrompt": [
+      "Analyse the attached spec into docs/insights with the insights-files skill",
+      "Write test cases for this feature into docs/insights/testcases"
+    ],
+    "brandColor": "#10A37F",
+    "screenshots": []
+  }
+}
