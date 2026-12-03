@@ -8,7 +8,7 @@ process through a CDP binding (`__cdxBind`) instead of HTTP.
 Read-only by design: Work only allows GET (plus Linear's GraphQL queries),
 Insights never deletes.
 """
-import asyncio, base64, glob, json, os, re, shutil, subprocess, sys, time, tomllib, urllib.error, urllib.request
+import asyncio, base64, glob, json, os, re, shutil, subprocess, sys, tempfile, time, tomllib, urllib.error, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ws as websockets  # noqa: E402  (stdlib-only client next to this file)
@@ -16,12 +16,14 @@ import ws as websockets  # noqa: E402  (stdlib-only client next to this file)
 PORT = int(os.environ.get("CODEX_CDP_PORT", "9230"))
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-DIST = os.path.join(ROOT, "dist")            # this runtime's core layer (core.js, core.css)
 # The installed plugins (launcher.py finds them in Codex's plugin cache); a checkout with both layers by default.
 PLUGINS = [p for p in os.environ.get("CDX_PLUGINS", ROOT).split(os.pathsep) if p]
-FEATURES = {}                                # "work" | "insights" -> the plugin folder that brings it
+# The core layer (core.js, core.css): this runtime's own, else an installed panel plugin's (codex-fast has none).
+DIST = next((os.path.join(p, "dist") for p in [ROOT, *PLUGINS] if os.path.isfile(os.path.join(p, "dist", "core.js"))),
+            os.path.join(ROOT, "dist"))
+FEATURES = {}                                # "work" | "insights" | "fast" -> the plugin folder that brings it
 for _p in PLUGINS:
-    for _f in ("work", "insights"):
+    for _f in ("work", "insights", "fast"):
         if os.path.isfile(os.path.join(_p, "dist", f"{_f}.js")):
             FEATURES.setdefault(_f, _p)
 CODEX_HOME = os.path.expanduser(os.environ.get("CODEX_HOME", "~/.codex"))
@@ -99,7 +101,57 @@ def insights_read(a):
         return {"exists": False, "dir": d}
     return {"exists": True, "dir": d, "diagrams": _diagrams(os.path.join(d, "diagrams")),
             "docs": _json_files(d, "doc-analysis.json", "docs"),
-            "testcases": _json_files(d, "testcases.json", "testcases")}
+            "testcases": _json_files(d, "testcases.json", "testcases"),
+            "envs": _envs(os.path.join(d, "environments.json")), "head": _head(project)}
+
+
+def _envs(p):
+    """Test environments a team keeps next to its insights: [{name, url, account, note}], never a password."""
+    v = _read_json(p)
+    v = v.get("environments") if isinstance(v, dict) else v
+    keep = ("name", "url", "account", "note")
+    return [{k: e[k] for k in keep if isinstance(e.get(k), str)} for e in (v or [])[:20]
+            if isinstance(e, dict) and isinstance(e.get("name"), str)] if isinstance(v, list) else []
+
+
+def _head(project):
+    """The commit the project's checkout is at: a case run on another commit is shown as needing a rerun."""
+    try:
+        sha = _git(project, "rev-parse", "--short=8", "HEAD").strip()
+        branch = _git(project, "rev-parse", "--abbrev-ref", "HEAD").strip()
+        return {"sha": sha, "branch": branch} if sha else None
+    except (OSError, RuntimeError, ValueError, subprocess.SubprocessError):
+        return None
+
+
+_IMG = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "gif": "image/gif", "webp": "image/webp", "svg": "image/svg+xml"}
+_TXT = {"log", "txt", "json", "md", "csv", "har", "xml", "html", "htm"}
+IMG_LIMIT = 3 * 1024 * 1024
+TXT_LIMIT = 64 * 1024
+
+
+def insights_file(a):
+    """A case's evidence, for a preview: an image anywhere; a text file only inside the project or a temp folder."""
+    project = a.get("project") or ""
+    if not os.path.isabs(project) or not os.path.isdir(project):
+        raise ValueError("project folder not found")
+    raw = os.path.expanduser(str(a.get("path") or ""))
+    p = os.path.realpath(raw if os.path.isabs(raw) else os.path.join(project, raw))
+    ext = os.path.basename(p).rsplit(".", 1)[-1].lower() if "." in os.path.basename(p) else ""
+    if not os.path.isfile(p):
+        raise FileNotFoundError(f"not found: {raw}")
+    if ext in _IMG:
+        if os.path.getsize(p) > IMG_LIMIT:
+            raise ValueError("larger than 3 MB")
+        return {"kind": "image", "data": f"data:{_IMG[ext]};base64," + base64.b64encode(open(p, "rb").read()).decode()}
+    if ext in _TXT:
+        roots = {os.path.realpath(r) for r in (project, tempfile.gettempdir(), "/tmp")}
+        if not any(p.startswith(r + os.sep) for r in roots):
+            raise PermissionError("text files are previewed only inside the project or a temp folder")
+        with open(p, "rb") as f:
+            b = f.read(TXT_LIMIT + 1)
+        return {"kind": "text", "text": b[:TXT_LIMIT].decode("utf-8", "replace"), "truncated": len(b) > TXT_LIMIT}
+    raise ValueError(f"no preview for .{ext or '?'} files")
 
 
 def insights_delete(_a):
@@ -333,8 +385,36 @@ def project(_a):
 
 
 # Commands a feature brings: refused when its plugin is not installed.
-NEEDS = {"insights_read": "insights", "insights_stale": "insights", "insights_for_repo": "insights",
-         "work_cli": "work", "work_http": "work", "omp_work_state": "work"}
+NEEDS = {"insights_read": "insights", "insights_stale": "insights", "insights_for_repo": "insights", "insights_file": "insights",
+         "work_cli": "work", "work_http": "work", "omp_work_state": "work", "fast_get": "fast", "fast_set": "fast"}
+
+# ── Fast: a per-client switch a local proxy reads (router-mux adds service_tier=priority) ──
+FAST_STATE = os.path.expanduser(os.environ.get("CDX_FAST_STATE", "~/.local/state/router-mux/fast.json"))
+FAST_KEY = os.environ.get("CDX_FAST_ORIGINATOR", "codex_desktop")   # the `originator` header Codex desktop sends
+
+
+def _fast_state():
+    try:
+        d = _read_json(FAST_STATE)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def fast_get(_a):
+    return {"on": bool(_fast_state().get(FAST_KEY, False))}
+
+
+def fast_set(a):
+    d = _fast_state()
+    d[FAST_KEY] = bool(a.get("on"))
+    os.makedirs(os.path.dirname(FAST_STATE), exist_ok=True)
+    tmp = FAST_STATE + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(d, f)
+    os.replace(tmp, FAST_STATE)
+    return fast_get(a)
+
 
 HANDLERS = {
     "ping": lambda a: {"t": time.time(), "pid": os.getpid(), "features": sorted(FEATURES)},
@@ -344,9 +424,12 @@ HANDLERS = {
     "insights_delete": insights_delete,
     "insights_stale": insights_stale,
     "insights_for_repo": insights_for_repo,
+    "insights_file": insights_file,
     "work_cli": work_cli,
     "work_http": work_http,
     "open_url_external": open_url_external,
+    "fast_get": fast_get,
+    "fast_set": fast_set,
 }
 
 
@@ -413,6 +496,8 @@ def _layers():
     """(id, js path, css path or None): the shared core first, then each installed feature."""
     out = [("core", os.path.join(DIST, "core.js"), os.path.join(DIST, "core.css"))]
     for f, root in sorted(FEATURES.items()):
+        if f == "fast":                          # no bundle: its script rides with host.js
+            continue
         css = os.path.join(root, "dist", f"{f}.css")
         out.append((f, os.path.join(root, "dist", f"{f}.js"), css if os.path.isfile(css) else None))
     return out
@@ -483,6 +568,8 @@ async def run():
     reader = asyncio.ensure_future(_reader(c))
     # The rail shows a button per installed feature.
     host = f"window.__cdxKinds={json.dumps(sorted(FEATURES))};\n" + open(os.path.join(HERE, "host.js"), encoding="utf-8").read()
+    if "fast" in FEATURES:                       # the composer's Fast button, on every page load
+        host += "\n" + open(os.path.join(FEATURES["fast"], "dist", "fast.js"), encoding="utf-8").read()
     await c.call("Runtime.enable")
     await c.call("Page.enable")
     await c.call("Runtime.addBinding", name="__cdxBind")

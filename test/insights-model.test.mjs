@@ -1,10 +1,10 @@
 // Runs the Insights model (src/insights/10-model.js) on a small fixture: node test/insights-model.test.mjs
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-const src = fs.readFileSync(new URL('../src/insights/10-model.js', import.meta.url), 'utf8');
+const src = ['10-model.js', '15-prompts.js'].map(f => fs.readFileSync(new URL(`../src/insights/${f}`, import.meta.url), 'utf8')).join('\n');
 globalThis.window = {};
 // Evaluates this repo's own source file (no outside input), the same way the build concatenates it.
-const M = new Function('pretty', `${src}; return { insTopics, insUnused, insMatchMr, insChecklist, insSignature, insKeys };`)(s => s);
+const M = new Function('pretty', `${src}; return { insTopics, insUnused, insMatchMr, insChecklist, insSignature, insKeys, insRuns, insStatus, insTrend, insFreshness, insProgress, insReport, insRunPrompt, insWritePrompt, insAutomatePrompt, insCaseFile };`)(s => s);
 
 const day = 86400, now = 1_800_000_000;
 const res = {
@@ -72,3 +72,53 @@ console.log('insights-model words ok');
   assert.ok(!h.related.some(c => c.id === 'TC-2'), '"checkout" is in most cases: it says nothing');
 }
 console.log('insights-model related ok');
+
+// Runs: a history in `runs`, or one run in the case's own fields; trend, freshness, progress, report, prompts.
+{
+  const legacy = { id: 'TC-L', status: 'pass', ran_at: '2026-12-03T06:40:00Z', run_note: 'ok', evidence: 'a.png', commit: 'abc12345' };
+  assert.equal(M.insRuns(legacy).length, 1, 'fields on the case are its one run');
+  assert.equal(M.insRuns({ id: 'x', status: 'blocked' }).length, 0, 'a status with no time or note is no run');
+  const hist = { id: 'TC-H', runs: [
+    { status: 'fail', ran_at: '2026-12-03T08:00:00Z', commit: 'def67890' },
+    { status: 'pass', ran_at: '2026-12-01T08:00:00Z', commit: 'abc12345' },
+  ] };
+  assert.deepEqual(M.insRuns(hist).map(r => r.status), ['pass', 'fail'], 'oldest first, whatever the file order');
+  assert.equal(M.insStatus(hist), 'fail', 'no status on the case: the last run');
+  assert.equal(M.insTrend(hist), 'regressed');
+  assert.equal(M.insTrend({ runs: [{ status: 'pass', ran_at: '1' }, { status: 'fail', ran_at: '2' }, { status: 'pass', ran_at: '3' }].map((r, i) => ({ ...r, ran_at: `2026-12-0${i + 1}` })) }), 'flaky');
+  assert.equal(M.insTrend({ runs: [{ status: 'fail', ran_at: '2026-12-01' }, { status: 'pass', ran_at: '2026-12-02' }] }), null, 'fixed is not a warning');
+  assert.equal(M.insFreshness(hist, 'def6789012ab'), 'fresh', 'a short SHA names the long one');
+  assert.equal(M.insFreshness(hist, 'abc12345'), 'stale');
+  assert.equal(M.insFreshness({ id: 'n' }, 'abc12345'), 'never');
+  assert.equal(M.insFreshness({ status: 'pass', ran_at: 'x', run_note: 'y' }, 'abc12345'), 'unknown');
+
+  const topic = M.insTopics({ exists: true, dir: '/p/docs/insights', docs: [{ file: 'docs/pay.json', mtime: 1, data: { title: 'Pay', requirements: [{ id: 'REQ-1', text: 'a' }, { id: 'REQ-2', text: 'b' }] } }], diagrams: [],
+    testcases: [{ file: 'testcases/pay.json', mtime: 1, data: { cases: [
+      { id: 'TC-1', title: 'one | two', requirement: 'REQ-1', ...legacy, id: 'TC-1' },
+      { id: 'TC-2', title: 'two', requirement: 'REQ-1', status: 'fail', ran_at: '2026-12-03T09:00:00Z', run_note: 'got 500\nnot 400', automated: 'e2e/pay.spec.ts' },
+      { id: 'TC-3', title: 'three', requirement: 'REQ-1' },
+    ] } }] })[0];
+  const at = Date.parse('2026-12-03T07:00:00Z');
+  const pr = M.insProgress(topic, { kind: 'run', ids: ['TC-1', 'TC-2', 'TC-3'], at });
+  assert.deepEqual([pr.total, pr.done, pr.fail, pr.pass], [3, 1, 1, 0], 'only runs after the hand-over count');
+  assert.deepEqual(M.insProgress(topic, { kind: 'write', ids: ['REQ-1', 'REQ-2'], at }), { total: 2, done: 1 });
+  assert.equal(M.insProgress(topic, { kind: 'automate', ids: ['TC-1', 'TC-2'], at }).done, 1);
+
+  const rep = M.insReport(topic, topic.cases, { commit: 'def67890', env: 'UAT' });
+  assert.match(rep, /Passed: 1 · Failed: 1 · Blocked: 0 · Not run: 1 · Total: 3/);
+  assert.match(rep, /Commit: `def67890` · Environment: UAT/);
+  assert.match(rep, /\| TC-1 one \\\| two \| Passed \| 2026-12-03 06:40 · `abc12345` \| ok \| a\.png \|/, 'pipes escaped, run cell has time and commit');
+  assert.match(rep, /got 500 not 400/, 'a multi-line note stays on its row');
+
+  assert.equal(M.insCaseFile(topic, '/p/docs/insights'), '/p/docs/insights/testcases/pay.json');
+  assert.equal(M.insCaseFile({ slug: 'new' }, '/d'), '/d/testcases/new.json', 'a topic with no cases yet gets a file to create');
+  const run = M.insRunPrompt(topic, topic.cases, { file: '/f.json', dir: '/p/docs/insights', env: { name: 'UAT', url: 'https://uat', account: 'qa@x' }, mr: { key: 'g/r!1', branch: 'feat/x', url: 'u', sha: 'def67890' } });
+  assert.match(run, /commit def67890/); assert.match(run, /Environment: UAT · https:\/\/uat · log in as qa@x/);
+  assert.match(run, /Never print, ask for or write down a password/); assert.match(run, /\/p\/docs\/insights\/evidence\/pay/);
+  assert.match(run, /- TC-2 · two/); assert.doesNotMatch(run, /undefined|null/);
+  assert.doesNotMatch(M.insRunPrompt(topic, topic.cases, { file: '/f' }), /Environment|password|merge request|undefined/, 'nothing about env or MR when none is given');
+  const write = M.insWritePrompt(topic, topic.trace.filter(r => !r.cases.length), { file: '/f.json', dir: '/d' });
+  assert.match(write, /these 1 requirements/); assert.match(write, /- REQ-2 · b/); assert.match(write, /Document analysis: \/d\/docs\/pay\.json/);
+  assert.match(M.insAutomatePrompt(topic, [topic.cases[0]], { file: '/f' }), /automated field/);
+}
+console.log('insights-model runs ok');

@@ -1917,15 +1917,16 @@ Object.assign(window, {
 "use strict";
 
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
 function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
 function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
-function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var e, t, r = "function" == typeof Symbol ? Symbol : {}, n = r.iterator || "@@iterator", o = r.toStringTag || "@@toStringTag"; function i(r, n, o, i) { var c = n && n.prototype instanceof Generator ? n : Generator, u = Object.create(c.prototype); return _regeneratorDefine2(u, "_invoke", function (r, n, o) { var i, c, u, f = 0, p = o || [], y = !1, G = { p: 0, n: 0, v: e, a: d, f: d.bind(e, 4), d: function d(t, r) { return i = t, c = 0, u = e, G.n = r, a; } }; function d(r, n) { for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) { var o, i = p[t], d = G.p, l = i[2]; r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0)); } if (o || r > 1) return a; throw y = !0, n; } return function (o, p, l) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) { i || (c ? c < 3 ? (c > 1 && (G.n = -1), d(c, u)) : G.n = u : G.v = u); try { if (f = 2, i) { if (c || (o = "next"), t = i[o]) { if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object"); if (!t.done) return t; u = t.value, c < 2 && (c = 0); } else 1 === c && (t = i["return"]) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1); i = e; } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break; } catch (t) { i = e, c = 1, u = t; } finally { f = 1; } } return { value: t, done: y }; }; }(r, o, i), !0), u; } var a = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} t = Object.getPrototypeOf; var c = [][n] ? t(t([][n]())) : (_regeneratorDefine2(t = {}, n, function () { return this; }), t), u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c); function f(e) { return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine2(u), _regeneratorDefine2(u, o, "Generator"), _regeneratorDefine2(u, n, function () { return this; }), _regeneratorDefine2(u, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: f }; })(); }
-function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
-function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
-function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t["return"] && (u = t["return"](), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
@@ -2038,6 +2039,106 @@ var _window$__cdxKit = window.__cdxKit,
   Markdown = _window$__cdxKit.Markdown,
   ExtLink = _window$__cdxKit.ExtLink,
   DueChip = _window$__cdxKit.DueChip;
+/* insights/00-i18n-vi.js */
+/* Vietnamese for the Insights strings added after the shared core dictionary (build/i18n-vi.js). */
+window.OMP_I18N.add("vi", {
+  "Run these {n} test cases of \"{topic}\" and record the results.": "Chạy {n} test case của \"{topic}\" và ghi lại kết quả.",
+  "Case file: {file}": "File test case: {file}",
+  "For each case:": "Với từng case:",
+  "1. Read its preconditions, steps and expected result in the case file.": "1. Đọc điều kiện, các bước và kết quả mong đợi của case trong file.",
+  "2. Run it for real: the UI in a browser, the API over HTTP, or a test. Never infer a result from the code alone.": "2. Chạy thật: UI trên browser, API qua HTTP, hoặc bằng test. Không suy ra kết quả chỉ từ việc đọc code.",
+  "Finally, summarize how many passed, failed and were blocked, with the cause of each failure.": "Cuối cùng tóm tắt số case pass, fail, blocked và nguyên nhân của từng case fail.",
+  "No chat box open: the prompt was copied": "Không thấy ô chat: đã copy prompt",
+  "Put a prompt in the chat box that has the agent run these cases and write the results back": "Đưa prompt vào ô chat để agent chạy các case này và ghi kết quả vào file",
+  "Added to chat": "Đã thêm vào chat",
+  "Add to chat": "Thêm vào chat",
+  "Add {n} to chat": "Thêm {n} case vào chat",
+  "Add the {n} cases of {req} to chat": "Thêm {n} case của {req} vào chat",
+  "Have the agent run all {n}": "Giao agent chạy cả {n} case",
+  "Have the agent test {n}": "Giao agent test {n} case",
+  "Last run": "Lần chạy gần nhất",
+  "Evidence": "Bằng chứng",
+  "1. Base each case on the requirement, the document analysis and its sources. Do not invent behaviour they do not state.": "1. Viết case dựa trên requirement, tài liệu phân tích và nguồn của nó. Không tự bịa hành vi mà tài liệu không nói.",
+  "1. Follow the repository's existing test setup: Playwright for UI flows, its unit or integration runner (Vitest, Jest, …) for logic and API. Do not add a framework it does not use.": "1. Theo bộ test sẵn có của repo: Playwright cho luồng UI, runner unit hoặc integration của repo (Vitest, Jest, …) cho logic và API. Không thêm framework repo chưa dùng.",
+  "2. Add each case to the cases list with: id (continue the existing numbering), title, requirement (the requirement id), priority (Critical, High, Medium or Low), type (functional, edge, negative, …), preconditions, steps, expected, and status \"untested\".": "2. Thêm từng case vào danh sách cases với: id (đánh số tiếp theo số hiện có), title, requirement (id của requirement), priority (Critical, High, Medium hoặc Low), type (functional, edge, negative, …), preconditions, steps, expected và status \"untested\".",
+  "2. One test per case, with the case id in the test name, asserting the case's expected result.": "2. Mỗi case một test, tên test có id của case, kiểm đúng kết quả mong đợi của case.",
+  "3. Cover the main flow first, then the edge and error cases the requirement implies. Do not edit or remove existing cases.": "3. Viết luồng chính trước, rồi tới các case biên và case lỗi mà requirement ngụ ý. Không sửa hay xoá case đã có.",
+  "3. Right after it runs, append a run to the case's runs list, keeping the earlier ones: status (pass, fail or blocked), ran_at (ISO time), commit (short SHA of the code under test), branch, run_note (what actually happened, against the expected result), evidence (paths or links to screenshots, logs, responses), and mr and env when given above. Copy status, ran_at, run_note, evidence and commit onto the case itself too.": "3. Chạy xong case nào thì thêm một lần chạy vào danh sách runs của case đó, giữ các lần trước: status (pass, fail hoặc blocked), ran_at (giờ ISO), commit (SHA ngắn của code đang test), branch, run_note (kết quả thực tế so với mong đợi), evidence (đường dẫn hoặc link tới screenshot, log, response), cùng mr và env nếu có ở trên. Chép status, ran_at, run_note, evidence và commit lên chính case đó nữa.",
+  "3. Run each new test and make it pass against the current code. Do not change product code to make it pass; when the code disagrees with the case, stop and report it.": "3. Chạy từng test mới và cho nó pass trên code hiện tại. Không sửa code sản phẩm để test pass; nếu code lệch với case thì dừng lại và báo.",
+  "4. Save screenshots and logs under {dir}, named after the case id.": "4. Lưu screenshot và log vào {dir}, đặt tên theo id của case.",
+  "4. Write the test file path into the case's automated field, and the time into automated_at.": "4. Ghi đường dẫn file test vào trường automated của case, và thời điểm vào automated_at.",
+  "5. Use blocked when a precondition, account or environment is missing, and name it in run_note. Do not change id, title, steps or expected.": "5. Thiếu điều kiện, tài khoản hay môi trường thì để blocked và ghi rõ thiếu gì trong run_note. Không sửa id, title, steps, expected.",
+  "Account: an email or a role": "Tài khoản: email hoặc vai trò",
+  "Add an environment": "Thêm môi trường",
+  "All {n} cases now have an automated test": "Cả {n} case đã có test tự động",
+  "All {n} requirements now have test cases": "Cả {n} yêu cầu đã có test case",
+  "Automate this test": "Viết test tự động",
+  "Automate {n} passing cases": "Viết test tự động cho {n} case đạt",
+  "Automated test": "Test tự động",
+  "Base URL": "URL gốc",
+  "Cannot open": "Không mở được",
+  "Case": "Case",
+  "Case file: {file} (create it as {\"cases\": []} if it does not exist)": "File test case: {file} (chưa có thì tạo với nội dung {\"cases\": []})",
+  "Commit under test": "Commit đã test",
+  "Copy QC report": "Copy báo cáo QC",
+  "Copy QC report of {n}": "Copy báo cáo QC của {n} case",
+  "Dismiss": "Ẩn",
+  "Document analysis: {file}": "Tài liệu phân tích: {file}",
+  "Earlier runs ({n})": "Các lần chạy trước ({n})",
+  "Enlarge {file}": "Phóng to {file}",
+  "Environment": "Môi trường",
+  "Environment: {name}": "Môi trường: {name}",
+  "Failed after passing before": "Lỗi sau khi từng đạt",
+  "Finally, list the cases you added per requirement.": "Cuối cùng, liệt kê các case đã thêm theo từng requirement.",
+  "Finally, list the tests you added and the command that runs them.": "Cuối cùng, liệt kê các test đã thêm và lệnh để chạy chúng.",
+  "Flaky": "Chập chờn",
+  "Have the agent test the {n} not yet tested here": "Giao agent test {n} case chưa test ở commit này",
+  "Have the agent write cases": "Giao agent viết case",
+  "Have the agent write cases for {n}": "Viết case cho {n} yêu cầu còn thiếu",
+  "Loading…": "Đang tải…",
+  "More actions": "Thêm thao tác",
+  "Name": "Tên",
+  "Not specified": "Không chỉ định",
+  "Passed and failed in turn over the last runs": "Lúc đạt lúc lỗi qua các lần chạy gần đây",
+  "Put a prompt in the chat box that has the agent turn this case into an automated test": "Đưa prompt vào ô chat để agent chuyển case này thành test tự động",
+  "Put a prompt in the chat box that has the agent write test cases for the requirements that have none": "Đưa prompt vào ô chat để agent viết test case cho các requirement chưa có",
+  "Put a prompt in the chat box that has the agent write test cases for this requirement": "Đưa prompt vào ô chat để agent viết test case cho requirement này",
+  "QC report": "Báo cáo QC",
+  "Regressed": "Hồi quy",
+  "Regressed or flaky": "Hồi quy hoặc chập chờn",
+  "Remove {name}": "Xoá {name}",
+  "Result": "Kết quả",
+  "Run": "Lần chạy",
+  "Run again": "Chạy lại",
+  "Run on {commit}; the checkout is now at {head}. Run it again before trusting this result.": "Chạy ở commit {commit}, code hiện ở {head}. Nên chạy lại trước khi tin kết quả này.",
+  "Run the cases on": "Chạy các case trên",
+  "Saved in this browser only. Never put a password here; the agent uses the credentials it already has.": "Chỉ lưu trong trình duyệt này. Đừng nhập mật khẩu ở đây, agent dùng thông tin đăng nhập nó đã có.",
+  "Shrink {file}": "Thu nhỏ {file}",
+  "Test the code of merge request {key} (branch {branch}, commit {sha}): {url}": "Test trên code của merge request {key} (branch {branch}, commit {sha}): {url}",
+  "Tested on an older commit": "Đã test ở commit cũ hơn",
+  "The agent is automating cases: {done} of {n}": "Agent đang viết test tự động: {done}/{n} case",
+  "The agent is running the cases: {done} of {n}": "Agent đang chạy {done}/{n} case",
+  "The agent is writing cases: {done} of {n} requirements covered": "Agent đang viết case: {done}/{n} yêu cầu đã có case",
+  "The agent ran all {n} cases": "Agent đã chạy xong {n} case",
+  "Total": "Tổng",
+  "Turn these {n} passing test cases of \"{topic}\" into automated tests.": "Chuyển {n} test case đã đạt của \"{topic}\" thành test tự động.",
+  "Use the credentials already available for that account (a vault, a CLI session). Never print, ask for or write down a password.": "Dùng thông tin đăng nhập sẵn có của tài khoản đó (vault, phiên CLI). Không in, không hỏi và không ghi lại mật khẩu.",
+  "Where the agent runs the cases": "Nơi agent chạy các case",
+  "Write test cases for these {n} requirements of \"{topic}\", which have none yet.": "Viết test case cho {n} requirement chưa có case của \"{topic}\".",
+  "handed over {time}": "giao {time}",
+  "log in as {account}": "đăng nhập bằng {account}",
+  "old": "cũ",
+  "team": "của team",
+  "{n} never run": "{n} chưa chạy lần nào",
+  "{n} of {total} cases": "{n}/{total} case",
+  "{n} tested on an older commit": "{n} đã test ở commit cũ",
+  "Older commit": "Commit cũ",
+  "Unstable": "Biến động",
+  "Cases whose last run was on another commit than the checkout": "Case có lần chạy gần nhất ở commit khác với code hiện tại",
+  "None of these cases has run yet.": "Chưa case nào được chạy.",
+  "Tested on this MR's head": "Đã test ở commit mới nhất của MR"
+});
+
 /* insights/10-model.js */
 /* Insights model. An agent leaves three kinds of files in docs/insights (a document
    analysis, a test case set, diagrams); the panel shows them per topic instead of per
@@ -2077,8 +2178,22 @@ function insSources(src) {
     return s.trim();
   }).filter(Boolean)));
 }
+var INS_RAN = ["pass", "fail", "blocked"];
+var INS_ST = {
+  pass: "Passed",
+  fail: "Failed",
+  blocked: "Blocked",
+  untested: "Not run"
+};
+var insT = function insT(s, v) {
+  return typeof tx === "function" ? tx(s, v) : String(s).replace(/\{(\w+)\}/g, function (_, k) {
+    var _v$k;
+    return (_v$k = v === null || v === void 0 ? void 0 : v[k]) !== null && _v$k !== void 0 ? _v$k : "";
+  });
+};
 var insStatus = function insStatus(c) {
-  return ["pass", "fail", "blocked"].includes(c === null || c === void 0 ? void 0 : c.status) ? c.status : "untested";
+  var _insLast;
+  return INS_RAN.includes(c === null || c === void 0 ? void 0 : c.status) ? c.status : Array.isArray(c === null || c === void 0 ? void 0 : c.runs) && ((_insLast = insLast(c)) === null || _insLast === void 0 ? void 0 : _insLast.status) || "untested";
 };
 function insCount(cases) {
   var n = {
@@ -2414,7 +2529,7 @@ function insTopics(res) {
 
 /** Changes the panel has to redraw for: file names and write times, not the poll itself. */
 function insSignature(res) {
-  var _res$dir;
+  var _res$dir, _res$head$sha, _res$head, _res$envs;
   if (!(res !== null && res !== void 0 && res.exists)) return "none:".concat((_res$dir = res === null || res === void 0 ? void 0 : res.dir) !== null && _res$dir !== void 0 ? _res$dir : "");
   var part = function part(list) {
     return (list !== null && list !== void 0 ? list : []).map(function (f) {
@@ -2422,7 +2537,7 @@ function insSignature(res) {
       return "".concat(f.file, "@").concat((_f$mtime = f.mtime) !== null && _f$mtime !== void 0 ? _f$mtime : ((_ref7 = (_f$source = f.source) !== null && _f$source !== void 0 ? _f$source : f.data) !== null && _ref7 !== void 0 ? _ref7 : "").length);
     }).join(",");
   };
-  return "".concat(res.dir, "|").concat(part(res.docs), "|").concat(part(res.testcases), "|").concat(part(res.diagrams));
+  return "".concat(res.dir, "|").concat(part(res.docs), "|").concat(part(res.testcases), "|").concat(part(res.diagrams), "|").concat((_res$head$sha = (_res$head = res.head) === null || _res$head === void 0 ? void 0 : _res$head.sha) !== null && _res$head$sha !== void 0 ? _res$head$sha : "", "|").concat(JSON.stringify((_res$envs = res.envs) !== null && _res$envs !== void 0 ? _res$envs : []));
 }
 
 /** A case set old enough to judge that nobody has run: shown folded, with why. */
@@ -2566,18 +2681,215 @@ var insPrioRank = function insPrioRank(p) {
   return i < 0 ? INS_PRIORITY.length : i;
 };
 
+// ── Runs: what an agent wrote back after running a case ──────────────────────
+var insTime = function insTime(t) {
+  var n = Date.parse(t !== null && t !== void 0 ? t : "");
+  return Number.isFinite(n) ? n : 0;
+};
+/** Every recorded run of a case, oldest first. `runs` is the history; a case written before it existed
+    carries its one run in its own fields (status, ran_at, run_note, evidence, commit). */
+function insRuns(c) {
+  var list = Array.isArray(c === null || c === void 0 ? void 0 : c.runs) ? c.runs.filter(function (r) {
+    return r && INS_RAN.includes(r.status);
+  }) : [];
+  if (list.length) return list.slice().sort(function (a, b) {
+    return insTime(a.ran_at) - insTime(b.ran_at);
+  });
+  return INS_RAN.includes(c === null || c === void 0 ? void 0 : c.status) && (c.ran_at || c.run_note) ? [{
+    status: c.status,
+    ran_at: c.ran_at,
+    run_note: c.run_note,
+    evidence: c.evidence,
+    commit: c.commit,
+    branch: c.branch,
+    mr: c.mr,
+    env: c.env
+  }] : [];
+}
+function insLast(c) {
+  var _insRuns$at;
+  return (_insRuns$at = insRuns(c).at(-1)) !== null && _insRuns$at !== void 0 ? _insRuns$at : null;
+}
+var insEvidenceOf = function insEvidenceOf(r) {
+  return (Array.isArray(r === null || r === void 0 ? void 0 : r.evidence) ? r.evidence : r !== null && r !== void 0 && r.evidence ? [r.evidence] : []).map(String).filter(Boolean);
+};
+
+/** "regressed": the last run failed after a pass; "flaky": pass and fail keep trading places. */
+function insTrend(c) {
+  var s = insRuns(c).map(function (r) {
+    return r.status;
+  }).filter(function (x) {
+    return x !== "blocked";
+  }).slice(-6);
+  var flips = 0;
+  for (var i = 1; i < s.length; i++) if (s[i] !== s[i - 1]) flips++;
+  if (flips >= 2) return "flaky";
+  return flips === 1 && s.at(-1) === "fail" ? "regressed" : null;
+}
+
+/** Two SHAs name one commit when the shorter (7+ characters) starts the longer. */
+function insSameCommit(a, b) {
+  a = String(a !== null && a !== void 0 ? a : "").toLowerCase();
+  b = String(b !== null && b !== void 0 ? b : "").toLowerCase();
+  var n = Math.min(a.length, b.length);
+  return n >= 7 && a.slice(0, n) === b.slice(0, n);
+}
+/** The last run against the code at `sha`: "fresh" (that commit), "stale" (another), "unknown" (no commit recorded), "never". */
+function insFreshness(c, sha) {
+  var r = insLast(c);
+  if (!r) return "never";
+  if (!r.commit || !sha) return "unknown";
+  return insSameCommit(r.commit, sha) ? "fresh" : "stale";
+}
+
+/** How far the agent got with what the panel handed it at `track.at` (ms): cases run since, requirements
+    that now have cases, or cases that now name an automated test. */
+function insProgress(topic, track) {
+  var _track$ids;
+  var ids = new Set((_track$ids = track.ids) !== null && _track$ids !== void 0 ? _track$ids : []);
+  if (track.kind === "write") return {
+    total: ids.size,
+    done: topic.trace.filter(function (r) {
+      return ids.has(r.req.id) && r.cases.length;
+    }).length
+  };
+  var cases = topic.cases.filter(function (c) {
+    return ids.has(c.id);
+  });
+  if (track.kind === "automate") return {
+    total: ids.size,
+    done: cases.filter(function (c) {
+      return c.automated;
+    }).length
+  };
+  var ran = insCount(cases.filter(function (c) {
+    var _insLast2;
+    return insTime((_insLast2 = insLast(c)) === null || _insLast2 === void 0 ? void 0 : _insLast2.ran_at) >= track.at - 5000;
+  }));
+  return {
+    total: ids.size,
+    done: ran.total,
+    pass: ran.pass,
+    fail: ran.fail,
+    blocked: ran.blocked
+  };
+}
+
+/** Markdown QC report of `cases` as they stand: the counts, then each case with its last run. */
+function insReport(topic, cases) {
+  var _o$heading;
+  var o = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+  var n = insCount(cases);
+  var cell = function cell(s) {
+    return String(s !== null && s !== void 0 ? s : "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ").trim();
+  };
+  var when = function when(t) {
+    return String(t !== null && t !== void 0 ? t : "").slice(0, 16).replace("T", " ");
+  };
+  var rows = cases.map(function (c) {
+    var r = insLast(c);
+    var ran = r ? [when(r.ran_at), r.commit && "`".concat(String(r.commit).slice(0, 8), "`"), r.env].filter(Boolean).join(" · ") : "";
+    return "| ".concat(cell(c.id), " ").concat(cell(c.title), " | ").concat(insT(INS_ST[insStatus(c)]), " | ").concat(cell(ran), " | ").concat(cell(r === null || r === void 0 ? void 0 : r.run_note), " | ").concat(insEvidenceOf(r).map(cell).join("<br>"), " |");
+  });
+  var counts = ["pass", "fail", "blocked", "untested"].map(function (k) {
+    return "".concat(insT(INS_ST[k]), ": ").concat(n[k]);
+  }).join(" · ");
+  return [(_o$heading = o.heading) !== null && _o$heading !== void 0 ? _o$heading : "### ".concat(insT("QC report"), ": ").concat(topic.title || topic.slug), "", "".concat(counts, " \xB7 ").concat(insT("Total"), ": ").concat(n.total), [o.commit && "".concat(insT("Commit"), ": `").concat(o.commit, "`"), o.env && "".concat(insT("Environment"), ": ").concat(o.env)].filter(Boolean).join(" · "), "", "| ".concat(insT("Case"), " | ").concat(insT("Result"), " | ").concat(insT("Run"), " | ").concat(insT("Note"), " | ").concat(insT("Evidence"), " |"), "|---|---|---|---|---|"].concat(_toConsumableArray(rows), [""]).filter(function (l, i, a) {
+    return l !== "" || a[i - 1] !== "";
+  }).join("\n");
+}
+
+/* insights/15-prompts.js */
+/* What the panel puts in Codex's chat box. Each prompt names the case file, asks for real runs and says
+   exactly what to write back, so the panel reads the agent's progress from the file as it works. */
+var insLines = function insLines(a) {
+  return a.filter(function (x) {
+    return x != null && x !== false && x !== "";
+  }).join("\n");
+};
+var insName = function insName(t) {
+  return t.title || t.slug;
+};
+/** The topic's case file, or where a new one goes. */
+var insCaseFile = function insCaseFile(topic, dir) {
+  var _topic$caseFile;
+  return "".concat(dir !== null && dir !== void 0 ? dir : "docs/insights", "/").concat((_topic$caseFile = topic.caseFile) !== null && _topic$caseFile !== void 0 ? _topic$caseFile : "testcases/".concat(topic.slug, ".json"));
+};
+var insCaseLines = function insCaseLines(cases) {
+  return cases.length > 30 ? [cases.map(function (c) {
+    return c.id;
+  }).join(", ")] : cases.map(function (c) {
+    var _c$title3;
+    return "- ".concat(c.id, " \xB7 ").concat((_c$title3 = c.title) !== null && _c$title3 !== void 0 ? _c$title3 : "").concat(c.priority ? " \xB7 ".concat(c.priority) : "");
+  });
+};
+
+/** Where the run happens: the merge request under test and the picked environment. */
+function insWhere(o) {
+  var e = o.env;
+  return [o.mr && insT("Test the code of merge request {key} (branch {branch}, commit {sha}): {url}", _objectSpread(_objectSpread({}, o.mr), {}, {
+    sha: o.mr.sha || "?"
+  })), e && [insT("Environment: {name}", {
+    name: e.name
+  }), e.url, e.account && insT("log in as {account}", {
+    account: e.account
+  }), e.note].filter(Boolean).join(" · "), (e === null || e === void 0 ? void 0 : e.account) && insT("Use the credentials already available for that account (a vault, a CLI session). Never print, ask for or write down a password.")];
+}
+
+/** Run `cases` and append each result to the case's `runs`. o: { file, dir, mr, env }. */
+function insRunPrompt(topic, cases, o) {
+  var _o$dir;
+  return insLines([insT("Run these {n} test cases of \"{topic}\" and record the results.", {
+    n: cases.length,
+    topic: insName(topic)
+  })].concat(_toConsumableArray(insWhere(o)), [insT("Case file: {file}", {
+    file: o.file
+  })], _toConsumableArray(insCaseLines(cases)), [insT("For each case:"), insT("1. Read its preconditions, steps and expected result in the case file."), insT("2. Run it for real: the UI in a browser, the API over HTTP, or a test. Never infer a result from the code alone."), insT("3. Right after it runs, append a run to the case's runs list, keeping the earlier ones: status (pass, fail or blocked), ran_at (ISO time), commit (short SHA of the code under test), branch, run_note (what actually happened, against the expected result), evidence (paths or links to screenshots, logs, responses), and mr and env when given above. Copy status, ran_at, run_note, evidence and commit onto the case itself too."), insT("4. Save screenshots and logs under {dir}, named after the case id.", {
+    dir: "".concat((_o$dir = o.dir) !== null && _o$dir !== void 0 ? _o$dir : "docs/insights", "/evidence/").concat(topic.slug)
+  }), insT("5. Use blocked when a precondition, account or environment is missing, and name it in run_note. Do not change id, title, steps or expected."), insT("Finally, summarize how many passed, failed and were blocked, with the cause of each failure.")]));
+}
+
+/** Write cases for requirements that have none. `rows`: insTrace rows. */
+function insWritePrompt(topic, rows, o) {
+  var _o$dir2;
+  return insLines([insT("Write test cases for these {n} requirements of \"{topic}\", which have none yet.", {
+    n: rows.length,
+    topic: insName(topic)
+  }), insT("Case file: {file} (create it as {\"cases\": []} if it does not exist)", {
+    file: o.file
+  }), topic.docFile && insT("Document analysis: {file}", {
+    file: "".concat((_o$dir2 = o.dir) !== null && _o$dir2 !== void 0 ? _o$dir2 : "docs/insights", "/").concat(topic.docFile)
+  })].concat(_toConsumableArray(rows.map(function (r) {
+    return "- ".concat(r.req.id).concat(r.req.text ? " \xB7 ".concat(r.req.text) : "");
+  })), [insT("1. Base each case on the requirement, the document analysis and its sources. Do not invent behaviour they do not state."), insT("2. Add each case to the cases list with: id (continue the existing numbering), title, requirement (the requirement id), priority (Critical, High, Medium or Low), type (functional, edge, negative, …), preconditions, steps, expected, and status \"untested\"."), insT("3. Cover the main flow first, then the edge and error cases the requirement implies. Do not edit or remove existing cases."), insT("Finally, list the cases you added per requirement.")]));
+}
+
+/** Turn passing cases into automated tests and record where each test lives. */
+function insAutomatePrompt(topic, cases, o) {
+  return insLines([insT("Turn these {n} passing test cases of \"{topic}\" into automated tests.", {
+    n: cases.length,
+    topic: insName(topic)
+  }), insT("Case file: {file}", {
+    file: o.file
+  })].concat(_toConsumableArray(insCaseLines(cases)), [insT("1. Follow the repository's existing test setup: Playwright for UI flows, its unit or integration runner (Vitest, Jest, …) for logic and API. Do not add a framework it does not use."), insT("2. One test per case, with the case id in the test name, asserting the case's expected result."), insT("3. Run each new test and make it pass against the current code. Do not change product code to make it pass; when the code disagrees with the case, stop and report it."), insT("4. Write the test file path into the case's automated field, and the time into automated_at."), insT("Finally, list the tests you added and the command that runs them.")]));
+}
+
 /* insights/20-panel.jsx */
 /* Insights panel: one dossier per topic (10-model.js), docked on the right of Codex.
    Read-only: it reads docs/insights and git history, never writes or deletes. */
 var INS_POLL_MS = 4000;
 var K_INS_TOPIC = "cdx.ins.topic";
 var K_INS_FOCUS = "cdx.ins.focus"; // a request from Work ("open this topic on that tab")
-var INS_ST = {
-  pass: "Passed",
-  fail: "Failed",
-  blocked: "Blocked",
-  untested: "Not run"
-};
+var K_INS_TRACK = "cdx.ins.track"; // what was handed to the agent, per topic: { kind, ids, at }
+var K_INS_ENV = "cdx.ins.env"; // + ":<project>": the test environments saved in this browser
+var INS_TRACK_TTL = 12 * 3600e3;
+/** What the panel knows about the project open in Codex (CdxInsights provides it). */
+var InsCtx = React.createContext({
+  project: "",
+  dir: "",
+  head: null,
+  envs: []
+});
 var insIso = function insIso(sec) {
   return sec ? new Date(sec * 1000).toISOString() : null;
 };
@@ -2671,10 +2983,600 @@ function InsCopy(_ref11) {
     size: 14
   }), done ? tx("Copied") : label);
 }
-/** `text` with every match of `q` marked. */
-function InsMark(_ref12) {
+// ── Hand work to the agent in Codex's chat box ──────────────────────────────
+/** Remembers what was handed over, so the panel can show how far the agent got (InsProgress). */
+function insTrack(dir, slug, v) {
+  var _readLs;
+  var all = _objectSpread({}, (_readLs = readLs(K_INS_TRACK, {})) !== null && _readLs !== void 0 ? _readLs : {});
+  var key = "".concat(dir, "|").concat(slug);
+  if (v) all[key] = v;else delete all[key];
+  for (var _i = 0, _Object$entries = Object.entries(all); _i < _Object$entries.length; _i++) {
+    var _Object$entries$_i = _slicedToArray(_Object$entries[_i], 2),
+      k = _Object$entries$_i[0],
+      t = _Object$entries$_i[1];
+    if (!(t !== null && t !== void 0 && t.at) || Date.now() - t.at > INS_TRACK_TTL) delete all[k];
+  }
+  writeLs(K_INS_TRACK, all);
+  window.dispatchEvent(new Event("cdx-ins-track"));
+}
+function useInsTrack(dir, slug) {
+  var _readLs2;
+  var _useState3 = useState(0),
+    _useState4 = _slicedToArray(_useState3, 2),
+    bump = _useState4[1];
+  useEffect(function () {
+    var f = function f() {
+      return bump(function (x) {
+        return x + 1;
+      });
+    };
+    window.addEventListener("cdx-ins-track", f);
+    return function () {
+      return window.removeEventListener("cdx-ins-track", f);
+    };
+  }, []);
+  var t = ((_readLs2 = readLs(K_INS_TRACK, {})) !== null && _readLs2 !== void 0 ? _readLs2 : {})["".concat(dir, "|").concat(slug)];
+  return t && Date.now() - t.at < INS_TRACK_TTL ? t : null;
+}
+/** Puts a prompt in Codex's chat box (copies it when no chat box is open) and records `track`. */
+function insHand(_x, _x2) {
+  return _insHand.apply(this, arguments);
+}
+/** A button that hands `text()` (built on click) to the agent. */
+function _insHand() {
+  _insHand = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee5(text, track) {
+    var _window$__cdxTabs2, _window$__cdxTabs2$ad;
+    var ok;
+    return _regenerator().w(function (_context5) {
+      while (1) switch (_context5.n) {
+        case 0:
+          _context5.n = 1;
+          return (_window$__cdxTabs2 = window.__cdxTabs) === null || _window$__cdxTabs2 === void 0 || (_window$__cdxTabs2$ad = _window$__cdxTabs2.addToChat) === null || _window$__cdxTabs2$ad === void 0 ? void 0 : _window$__cdxTabs2$ad.call(_window$__cdxTabs2, text);
+        case 1:
+          ok = _context5.v;
+          if (!ok) copyText(text);
+          if (track) insTrack(track.dir, track.slug, {
+            kind: track.kind,
+            ids: track.ids,
+            at: Date.now()
+          });
+          return _context5.a(2, ok ? "ok" : "copied");
+      }
+    }, _callee5);
+  }));
+  return _insHand.apply(this, arguments);
+}
+function InsAsk(_ref12) {
   var text = _ref12.text,
-    q = _ref12.q;
+    label = _ref12.label,
+    primary = _ref12.primary,
+    icon = _ref12.icon,
+    track = _ref12.track,
+    tip = _ref12.tip,
+    _ref12$ico = _ref12.ico,
+    ico = _ref12$ico === void 0 ? "comment" : _ref12$ico;
+  var _useState5 = useState(""),
+    _useState6 = _slicedToArray(_useState5, 2),
+    st = _useState6[0],
+    setSt = _useState6[1];
+  useEffect(function () {
+    if (!st) return undefined;
+    var t = setTimeout(function () {
+      return setSt("");
+    }, 1800);
+    return function () {
+      return clearTimeout(t);
+    };
+  }, [st]);
+  var go = /*#__PURE__*/function () {
+    var _ref13 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee(e) {
+      var _t2;
+      return _regenerator().w(function (_context) {
+        while (1) switch (_context.n) {
+          case 0:
+            e.stopPropagation();
+            _t2 = setSt;
+            _context.n = 1;
+            return insHand(text(), track);
+          case 1:
+            _t2(_context.v);
+          case 2:
+            return _context.a(2);
+        }
+      }, _callee);
+    }));
+    return function go(_x3) {
+      return _ref13.apply(this, arguments);
+    };
+  }();
+  var title = st === "copied" ? tx("No chat box open: the prompt was copied") : tip !== null && tip !== void 0 ? tip : tx("Put a prompt in the chat box that has the agent run these cases and write the results back");
+  if (icon) return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "wk-iconbtn ins-ask-mini",
+    title: title,
+    "aria-label": label,
+    onClick: go
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: st ? "check" : "comment",
+    size: 13
+  }));
+  return /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "wk-btn".concat(primary ? " primary" : ""),
+    title: title,
+    onClick: go
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: st ? "check" : ico,
+    size: 14
+  }), st === "ok" ? tx("Added to chat") : st === "copied" ? tx("Copied") : label);
+}
+/** Secondary actions behind one button. items: [{ icon, label, hint, run }], run() → a short confirmation. */
+function InsMore(_ref14) {
+  var items = _ref14.items;
+  var _useState7 = useState(""),
+    _useState8 = _slicedToArray(_useState7, 2),
+    msg = _useState8[0],
+    setMsg = _useState8[1];
+  useEffect(function () {
+    if (!msg) return undefined;
+    var t = setTimeout(function () {
+      return setMsg("");
+    }, 1800);
+    return function () {
+      return clearTimeout(t);
+    };
+  }, [msg]);
+  var list = items.filter(Boolean);
+  if (!list.length) return null;
+  return /*#__PURE__*/React.createElement(Popover, {
+    align: "end",
+    className: "ins-more",
+    button: function button(_ref15) {
+      var open = _ref15.open,
+        toggle = _ref15.toggle;
+      return /*#__PURE__*/React.createElement("button", {
+        type: "button",
+        className: "wk-btn".concat(msg ? " ins-done" : ""),
+        "aria-expanded": open,
+        "aria-label": tx("More actions"),
+        title: tx("More actions"),
+        onClick: toggle
+      }, /*#__PURE__*/React.createElement(Icon, {
+        name: msg ? "check" : "more",
+        size: 14
+      }), msg && /*#__PURE__*/React.createElement("span", {
+        role: "status"
+      }, msg));
+    }
+  }, function (close) {
+    return /*#__PURE__*/React.createElement("div", {
+      className: "wk-menu-scroll"
+    }, list.map(function (it) {
+      return /*#__PURE__*/React.createElement(MenuItem, {
+        key: it.label,
+        icon: /*#__PURE__*/React.createElement(Icon, {
+          name: it.icon,
+          size: 14
+        }),
+        hint: it.hint,
+        onClick: /*#__PURE__*/_asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee2() {
+          var _t3;
+          return _regenerator().w(function (_context2) {
+            while (1) switch (_context2.n) {
+              case 0:
+                close();
+                _t3 = setMsg;
+                _context2.n = 1;
+                return it.run();
+              case 1:
+                _t3(_context2.v);
+              case 2:
+                return _context2.a(2);
+            }
+          }, _callee2);
+        }))
+      }, it.label);
+    }));
+  });
+}
+var insCopied = function insCopied(text) {
+  copyText(text);
+  return tx("Copied");
+};
+var insSent = function insSent(st) {
+  return tx(st === "ok" ? "Added to chat" : "Copied");
+};
+
+// ── Test environments: where the agent runs the cases ───────────────────────
+/** The environments of `project`: the team's (docs/insights/environments.json) and the ones saved here. */
+function useInsEnv(project, fileEnvs) {
+  var _all$find;
+  var key = "".concat(K_INS_ENV, ":").concat(project);
+  var load = function load() {
+    var _readLs3;
+    return (_readLs3 = readLs(key, null)) !== null && _readLs3 !== void 0 ? _readLs3 : {
+      list: [],
+      pick: ""
+    };
+  };
+  var _useState9 = useState(load),
+    _useState0 = _slicedToArray(_useState9, 2),
+    st = _useState0[0],
+    setSt = _useState0[1];
+  useEffect(function () {
+    var f = function f() {
+      return setSt(load());
+    };
+    f();
+    window.addEventListener("cdx-ins-env", f);
+    return function () {
+      return window.removeEventListener("cdx-ins-env", f);
+    };
+  }, [key]);
+  var save = function save(v) {
+    writeLs(key, v);
+    window.dispatchEvent(new Event("cdx-ins-env"));
+  };
+  var team = (fileEnvs !== null && fileEnvs !== void 0 ? fileEnvs : []).map(function (e) {
+    return _objectSpread(_objectSpread({}, e), {}, {
+      team: true
+    });
+  });
+  var all = [].concat(_toConsumableArray(team), _toConsumableArray(st.list.filter(function (e) {
+    return !team.some(function (t) {
+      return t.name === e.name;
+    });
+  })));
+  return {
+    all: all,
+    current: (_all$find = all.find(function (e) {
+      return e.name === st.pick;
+    })) !== null && _all$find !== void 0 ? _all$find : null,
+    pick: function pick(name) {
+      return save(_objectSpread(_objectSpread({}, st), {}, {
+        pick: name
+      }));
+    },
+    add: function add(e) {
+      return save({
+        list: [].concat(_toConsumableArray(st.list.filter(function (x) {
+          return x.name !== e.name;
+        })), [e]),
+        pick: e.name
+      });
+    },
+    remove: function remove(name) {
+      return save({
+        list: st.list.filter(function (x) {
+          return x.name !== name;
+        }),
+        pick: st.pick === name ? "" : st.pick
+      });
+    }
+  };
+}
+function InsEnvPicker(_ref17) {
+  var env = _ref17.env;
+  var _useState1 = useState(null),
+    _useState10 = _slicedToArray(_useState1, 2),
+    form = _useState10[0],
+    setForm = _useState10[1];
+  var cur = env.current;
+  var field = function field(k, label, ph, extra) {
+    return /*#__PURE__*/React.createElement("label", {
+      className: "ins-env-field"
+    }, /*#__PURE__*/React.createElement("span", null, tx(label)), /*#__PURE__*/React.createElement("input", _extends({
+      value: form[k],
+      onChange: function onChange(e) {
+        return setForm(function (f) {
+          return _objectSpread(_objectSpread({}, f), {}, _defineProperty({}, k, e.target.value));
+        });
+      },
+      placeholder: ph,
+      spellCheck: false,
+      autoComplete: "off"
+    }, extra)));
+  };
+  return /*#__PURE__*/React.createElement(Popover, {
+    className: "ins-env",
+    button: function button(_ref18) {
+      var open = _ref18.open,
+        toggle = _ref18.toggle;
+      return /*#__PURE__*/React.createElement("button", {
+        type: "button",
+        className: "wk-chip".concat(cur ? " on" : ""),
+        "aria-expanded": open,
+        onClick: toggle,
+        title: tx("Where the agent runs the cases")
+      }, /*#__PURE__*/React.createElement(Icon, {
+        name: "server",
+        size: 14
+      }), cur ? /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("span", {
+        className: "wk-chip-key"
+      }, tx("Environment")), /*#__PURE__*/React.createElement("span", {
+        className: "wk-chip-val"
+      }, cur.name)) : tx("Environment"), /*#__PURE__*/React.createElement(Icon, {
+        name: "down",
+        size: 12,
+        className: "wk-chip-caret"
+      }));
+    }
+  }, function (close) {
+    return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+      className: "wk-menu-title"
+    }, tx("Run the cases on")), /*#__PURE__*/React.createElement("div", {
+      className: "wk-menu-scroll"
+    }, /*#__PURE__*/React.createElement(MenuItem, {
+      checked: !cur,
+      onClick: function onClick() {
+        env.pick("");
+        close();
+      }
+    }, tx("Not specified")), env.all.map(function (e) {
+      return /*#__PURE__*/React.createElement("div", {
+        key: e.name,
+        className: "ins-env-row"
+      }, /*#__PURE__*/React.createElement(MenuItem, {
+        checked: (cur === null || cur === void 0 ? void 0 : cur.name) === e.name,
+        hint: e.team ? tx("team") : null,
+        onClick: function onClick() {
+          env.pick(e.name);
+          close();
+        }
+      }, /*#__PURE__*/React.createElement("span", {
+        className: "ins-env-item"
+      }, /*#__PURE__*/React.createElement("span", null, e.name), (e.url || e.account) && /*#__PURE__*/React.createElement("span", {
+        className: "wk-muted"
+      }, [e.url, e.account].filter(Boolean).join(" · ")))), !e.team && /*#__PURE__*/React.createElement("button", {
+        type: "button",
+        className: "wk-iconbtn",
+        "aria-label": tx("Remove {name}", {
+          name: e.name
+        }),
+        title: tx("Remove {name}", {
+          name: e.name
+        }),
+        onClick: function onClick() {
+          return env.remove(e.name);
+        }
+      }, /*#__PURE__*/React.createElement(Icon, {
+        name: "trash",
+        size: 13
+      })));
+    })), form ? /*#__PURE__*/React.createElement("form", {
+      className: "ins-env-form",
+      onSubmit: function onSubmit(ev) {
+        ev.preventDefault();
+        if (!form.name.trim()) return;
+        env.add({
+          name: form.name.trim(),
+          url: form.url.trim(),
+          account: form.account.trim()
+        });
+        setForm(null);
+        close();
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "ins-env-form-title"
+    }, tx("Add an environment")), field("name", "Name", "Staging", {
+      autoFocus: true,
+      required: true
+    }), field("url", "Base URL", "https://"), field("account", "Account: an email or a role", "qa@example.com"), /*#__PURE__*/React.createElement("p", {
+      className: "wk-muted"
+    }, tx("Saved in this browser only. Never put a password here; the agent uses the credentials it already has.")), /*#__PURE__*/React.createElement("div", {
+      className: "ins-row"
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "wk-btn",
+      onClick: function onClick() {
+        return setForm(null);
+      }
+    }, tx("Cancel")), /*#__PURE__*/React.createElement("button", {
+      type: "submit",
+      className: "wk-btn primary"
+    }, tx("Save")))) : /*#__PURE__*/React.createElement("div", {
+      className: "wk-menu-foot"
+    }, /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "wk-linkbtn",
+      onClick: function onClick() {
+        return setForm({
+          name: "",
+          url: "",
+          account: ""
+        });
+      }
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: "plus",
+      size: 12
+    }), tx("Add an environment"))));
+  });
+}
+
+// ── Progress of what was handed over ────────────────────────────────────────
+function InsProgress(_ref19) {
+  var topic = _ref19.topic,
+    dir = _ref19.dir;
+  var t = useInsTrack(dir, topic.slug);
+  if (!t) return null;
+  var p = insProgress(topic, t);
+  var done = p.total > 0 && p.done >= p.total;
+  var n = t.kind === "run" ? {
+    total: p.total,
+    pass: p.pass,
+    fail: p.fail,
+    blocked: p.blocked,
+    untested: p.total - p.done
+  } : {
+    total: p.total,
+    pass: p.done,
+    fail: 0,
+    blocked: 0,
+    untested: p.total - p.done
+  };
+  var label = {
+    run: done ? tx("The agent ran all {n} cases", {
+      n: p.total
+    }) : tx("The agent is running the cases: {done} of {n}", {
+      done: p.done,
+      n: p.total
+    }),
+    write: done ? tx("All {n} requirements now have test cases", {
+      n: p.total
+    }) : tx("The agent is writing cases: {done} of {n} requirements covered", {
+      done: p.done,
+      n: p.total
+    }),
+    automate: done ? tx("All {n} cases now have an automated test", {
+      n: p.total
+    }) : tx("The agent is automating cases: {done} of {n}", {
+      done: p.done,
+      n: p.total
+    })
+  }[t.kind];
+  var counts = t.kind === "run" ? ["pass", "fail", "blocked"].filter(function (k) {
+    return p[k];
+  }).map(function (k) {
+    return "".concat(p[k], " ").concat(tx(INS_ST[k]).toLowerCase());
+  }).join(" · ") : "";
+  var cases = topic.cases.filter(function (c) {
+    return t.ids.includes(c.id);
+  });
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ins-progress".concat(done ? " done" : ""),
+    role: "status"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: done ? "check" : "clock",
+    size: 14
+  }), /*#__PURE__*/React.createElement("span", {
+    className: "ins-progress-text"
+  }, /*#__PURE__*/React.createElement("b", null, label), /*#__PURE__*/React.createElement("span", null, [counts, tx("handed over {time}", {
+    time: agoLong(new Date(t.at).toISOString())
+  })].filter(Boolean).join(" · "))), /*#__PURE__*/React.createElement(InsBar, {
+    n: n
+  }), done && t.kind === "run" && /*#__PURE__*/React.createElement(InsCopy, {
+    text: insReport(topic, cases),
+    label: tx("Copy QC report")
+  }), /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "wk-iconbtn",
+    "aria-label": tx("Dismiss"),
+    title: tx("Dismiss"),
+    onClick: function onClick() {
+      return insTrack(dir, topic.slug, null);
+    }
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "close",
+    size: 12
+  })));
+}
+
+// ── Evidence: screenshots shown, logs opened in place, links in the browser ──
+var INS_IMG = /\.(png|jpe?g|gif|webp|svg)$/i;
+var INS_TXT = /\.(log|txt|json|md|csv|har|xml|html?)$/i;
+function useInsFile(path, on) {
+  var _React$useContext = React.useContext(InsCtx),
+    project = _React$useContext.project;
+  return useLoad(on && project ? "ins-file:".concat(project, ":").concat(path) : "", function () {
+    return invoke("insights_file", {
+      project: project,
+      path: path
+    });
+  });
+}
+function InsShot(_ref20) {
+  var _f$value;
+  var path = _ref20.path;
+  var _useState11 = useState(false),
+    _useState12 = _slicedToArray(_useState11, 2),
+    big = _useState12[0],
+    setBig = _useState12[1];
+  var f = useInsFile(path, true);
+  var name = insFile(path);
+  return /*#__PURE__*/React.createElement("figure", {
+    className: "ins-shot".concat(big ? " big" : "")
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    "aria-expanded": big,
+    title: path,
+    "aria-label": tx(big ? "Shrink {file}" : "Enlarge {file}", {
+      file: name
+    }),
+    onClick: function onClick() {
+      return setBig(function (b) {
+        return !b;
+      });
+    }
+  }, (_f$value = f.value) !== null && _f$value !== void 0 && _f$value.data ? /*#__PURE__*/React.createElement("img", {
+    src: f.value.data,
+    alt: name
+  }) : /*#__PURE__*/React.createElement("span", {
+    className: "ins-shot-none"
+  }, f.error ? tx("Cannot open") : tx("Loading…"))), /*#__PURE__*/React.createElement("figcaption", {
+    title: f.error ? String(f.error) : path
+  }, name));
+}
+function InsTextFile(_ref21) {
+  var path = _ref21.path;
+  var _useState13 = useState(false),
+    _useState14 = _slicedToArray(_useState13, 2),
+    open = _useState14[0],
+    setOpen = _useState14[1];
+  var f = useInsFile(path, open);
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ins-textfile"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "wk-linkbtn",
+    "aria-expanded": open,
+    title: path,
+    onClick: function onClick() {
+      return setOpen(function (o) {
+        return !o;
+      });
+    }
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "file",
+    size: 12
+  }), insFile(path)), open && (f.error ? /*#__PURE__*/React.createElement("p", {
+    className: "wk-muted"
+  }, String(f.error)) : f.value ? /*#__PURE__*/React.createElement("pre", null, f.value.text, f.value.truncated ? "\n…" : "") : null));
+}
+function InsEvidence(_ref22) {
+  var list = _ref22.list;
+  if (!list.length) return null;
+  var shots = list.filter(function (e) {
+    return !/^https?:\/\//.test(e) && INS_IMG.test(e);
+  });
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ins-evidence"
+  }, /*#__PURE__*/React.createElement("em", null, tx("Evidence")), shots.length > 0 && /*#__PURE__*/React.createElement("div", {
+    className: "ins-shots"
+  }, shots.map(function (e) {
+    return /*#__PURE__*/React.createElement(InsShot, {
+      key: e,
+      path: e
+    });
+  })), list.filter(function (e) {
+    return !shots.includes(e);
+  }).map(function (e) {
+    return /^https?:\/\//.test(e) ? /*#__PURE__*/React.createElement(ExtLink, {
+      key: e,
+      href: e
+    }, e) : INS_TXT.test(e) ? /*#__PURE__*/React.createElement(InsTextFile, {
+      key: e,
+      path: e
+    }) : /*#__PURE__*/React.createElement("code", {
+      key: e,
+      title: e
+    }, e);
+  }));
+}
+
+/** `text` with every match of `q` marked. */
+function InsMark(_ref23) {
+  var text = _ref23.text,
+    q = _ref23.q;
   if (!q) return text;
   var parts = String(text).split(new RegExp("(".concat(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), ")"), "ig"));
   return parts.map(function (p, i) {
@@ -2693,14 +3595,14 @@ var insHas = function insHas(q) {
 };
 
 // ── Header: what this is, where it came from, whether it still holds ─────────
-function InsStale(_ref13) {
+function InsStale(_ref24) {
   var _st$value$commits, _st$value;
-  var topic = _ref13.topic,
-    projectPath = _ref13.projectPath;
-  var _useState3 = useState(false),
-    _useState4 = _slicedToArray(_useState3, 2),
-    open = _useState4[0],
-    setOpen = _useState4[1];
+  var topic = _ref24.topic,
+    projectPath = _ref24.projectPath;
+  var _useState15 = useState(false),
+    _useState16 = _slicedToArray(_useState15, 2),
+    open = _useState16[0],
+    setOpen = _useState16[1];
   var key = topic.keys.length && topic.updated ? "ins-stale:".concat(projectPath, ":").concat(topic.keys.join(","), ":").concat(topic.updated) : "";
   var st = useLoad(key, function () {
     return invoke("insights_stale", {
@@ -2763,10 +3665,10 @@ function InsStale(_ref13) {
     }, fmtDate(c.date)));
   })));
 }
-function InsHead(_ref14) {
-  var topic = _ref14.topic,
-    projectPath = _ref14.projectPath,
-    setTab = _ref14.setTab;
+function InsHead(_ref25) {
+  var topic = _ref25.topic,
+    projectPath = _ref25.projectPath,
+    setTab = _ref25.setTab;
   if (topic.other) {
     return /*#__PURE__*/React.createElement("header", {
       className: "ins-head"
@@ -2795,9 +3697,9 @@ function InsHead(_ref14) {
     time: agoLong(insIso(topic.updated))
   })), topic.sources.length > 0 && /*#__PURE__*/React.createElement(Popover, {
     className: "ins-src-pop",
-    button: function button(_ref15) {
-      var open = _ref15.open,
-        toggle = _ref15.toggle;
+    button: function button(_ref26) {
+      var open = _ref26.open,
+        toggle = _ref26.toggle;
       return /*#__PURE__*/React.createElement("button", {
         type: "button",
         className: "ins-meta-btn",
@@ -2869,32 +3771,37 @@ function InsHead(_ref14) {
 }
 
 // ── Traceability: requirement → test cases → diagrams ────────────────────────
-function InsTrace(_ref16) {
-  var topic = _ref16.topic,
-    focus = _ref16.focus,
-    go = _ref16.go;
-  var _useState5 = useState(""),
-    _useState6 = _slicedToArray(_useState5, 2),
-    q = _useState6[0],
-    setQ = _useState6[1];
-  var _useState7 = useState([]),
-    _useState8 = _slicedToArray(_useState7, 2),
-    prio = _useState8[0],
-    setPrio = _useState8[1];
-  var _useState9 = useState(""),
-    _useState0 = _slicedToArray(_useState9, 2),
-    gaps = _useState0[0],
-    setGaps = _useState0[1];
-  var _useState1 = useState(function () {
+function InsTrace(_ref27) {
+  var topic = _ref27.topic,
+    focus = _ref27.focus,
+    go = _ref27.go;
+  var ctx = React.useContext(InsCtx);
+  var hand = useInsHand(topic, useInsEnv(ctx.project, ctx.envs));
+  var bare = topic.trace.filter(function (r) {
+    return !r.cases.length;
+  });
+  var _useState17 = useState(""),
+    _useState18 = _slicedToArray(_useState17, 2),
+    q = _useState18[0],
+    setQ = _useState18[1];
+  var _useState19 = useState([]),
+    _useState20 = _slicedToArray(_useState19, 2),
+    prio = _useState20[0],
+    setPrio = _useState20[1];
+  var _useState21 = useState(""),
+    _useState22 = _slicedToArray(_useState21, 2),
+    gaps = _useState22[0],
+    setGaps = _useState22[1];
+  var _useState23 = useState(function () {
       return new Set(focus ? [focus] : []);
     }),
-    _useState10 = _slicedToArray(_useState1, 2),
-    open = _useState10[0],
-    setOpen = _useState10[1];
-  var _useState11 = useState(false),
-    _useState12 = _slicedToArray(_useState11, 2),
-    more = _useState12[0],
-    setMore = _useState12[1];
+    _useState24 = _slicedToArray(_useState23, 2),
+    open = _useState24[0],
+    setOpen = _useState24[1];
+  var _useState25 = useState(false),
+    _useState26 = _slicedToArray(_useState25, 2),
+    more = _useState26[0],
+    setMore = _useState26[1];
   var titles = useMemo(function () {
     return new Map(topic.diagrams.map(function (g) {
       return [g.file, insTitleOf(g)];
@@ -2979,14 +3886,25 @@ function InsTrace(_ref16) {
         return g === "diagrams" ? "" : "diagrams";
       });
     }
-  }, tx("No diagram")), /*#__PURE__*/React.createElement("span", {
-    className: "ins-grow"
-  }), /*#__PURE__*/React.createElement("span", {
+  }, tx("No diagram"))), /*#__PURE__*/React.createElement("div", {
+    className: "ins-actions"
+  }, /*#__PURE__*/React.createElement("span", {
     className: "wk-muted ins-count"
   }, tx("{n} of {total} have a related diagram", {
     n: withDiagrams,
     total: topic.reqs.length
-  }))), /*#__PURE__*/React.createElement("ul", {
+  })), /*#__PURE__*/React.createElement("span", {
+    className: "ins-grow"
+  }), bare.length > 0 && /*#__PURE__*/React.createElement(InsAsk, {
+    text: function text() {
+      return hand.write(bare);
+    },
+    track: hand.track("write", bare),
+    label: tx("Have the agent write cases for {n}", {
+      n: bare.length
+    }),
+    tip: tx("Put a prompt in the chat box that has the agent write test cases for the requirements that have none")
+  })), /*#__PURE__*/React.createElement("ul", {
     className: "ins-reqs"
   }, rows.map(function (r) {
     var on = open.has(r.req.id);
@@ -3064,20 +3982,103 @@ function InsTrace(_ref16) {
       }), /*#__PURE__*/React.createElement("span", null, titles.get(f)));
     })), !r.cases.length && !r.diagrams.length && /*#__PURE__*/React.createElement("p", {
       className: "wk-muted"
-    }, tx("Nothing covers this requirement yet."))));
+    }, tx("Nothing covers this requirement yet.")), !r.cases.length && /*#__PURE__*/React.createElement("div", {
+      className: "ins-row"
+    }, /*#__PURE__*/React.createElement(InsAsk, {
+      text: function text() {
+        return hand.write([r]);
+      },
+      track: hand.track("write", [r]),
+      label: tx("Have the agent write cases"),
+      tip: tx("Put a prompt in the chat box that has the agent write test cases for this requirement")
+    }))));
   })), !rows.length && /*#__PURE__*/React.createElement("p", {
     className: "wk-muted ins-none"
   }, tx("Nothing matches these filters.")));
 }
 
 // ── Test cases, grouped by requirement ───────────────────────────────────────
-function InsCase(_ref17) {
-  var _c$steps3;
-  var c = _ref17.c,
-    open = _ref17.open,
-    onToggle = _ref17.onToggle,
-    q = _ref17.q,
-    focus = _ref17.focus;
+var insShort = function insShort(sha) {
+  return String(sha !== null && sha !== void 0 ? sha : "").slice(0, 8);
+};
+var insWhen = function insWhen(t) {
+  return t ? agoLong(t) || String(t) : "";
+};
+function InsTrendTag(_ref28) {
+  var c = _ref28.c;
+  var t = insTrend(c);
+  if (!t) return null;
+  return /*#__PURE__*/React.createElement("span", {
+    className: "ins-trend ins-trend-".concat(t),
+    title: tx(t === "flaky" ? "Passed and failed in turn over the last runs" : "Failed after passing before")
+  }, tx(t === "flaky" ? "Flaky" : "Regressed"));
+}
+function InsRun(_ref29) {
+  var c = _ref29.c;
+  var _React$useContext2 = React.useContext(InsCtx),
+    head = _React$useContext2.head;
+  var runs = insRuns(c);
+  var last = runs.at(-1);
+  if (!last) return null;
+  var stale = insFreshness(c, head === null || head === void 0 ? void 0 : head.sha) === "stale";
+  return /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("div", {
+    className: "ins-run ins-run-".concat(last.status)
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "ins-run-head"
+  }, /*#__PURE__*/React.createElement(InsDot, {
+    status: last.status
+  }), /*#__PURE__*/React.createElement("b", null, tx(INS_ST[last.status])), last.ran_at && /*#__PURE__*/React.createElement("time", {
+    title: fmtFull(last.ran_at)
+  }, insWhen(last.ran_at)), last.commit && /*#__PURE__*/React.createElement("code", {
+    className: "ins-commit".concat(stale ? " stale" : ""),
+    title: tx("Commit under test")
+  }, insShort(last.commit)), last.env && /*#__PURE__*/React.createElement("span", {
+    className: "wk-muted"
+  }, last.env), last.mr && /*#__PURE__*/React.createElement("span", {
+    className: "wk-muted"
+  }, last.mr)), stale && /*#__PURE__*/React.createElement("p", {
+    className: "ins-run-stale"
+  }, /*#__PURE__*/React.createElement(Icon, {
+    name: "alert",
+    size: 12
+  }), tx("Run on {commit}; the checkout is now at {head}. Run it again before trusting this result.", {
+    commit: insShort(last.commit),
+    head: head.sha
+  })), last.run_note && /*#__PURE__*/React.createElement("p", {
+    className: "ins-run-note"
+  }, last.run_note), /*#__PURE__*/React.createElement(InsEvidence, {
+    list: insEvidenceOf(last)
+  }), runs.length > 1 && /*#__PURE__*/React.createElement("details", {
+    className: "ins-history"
+  }, /*#__PURE__*/React.createElement("summary", null, tx("Earlier runs ({n})", {
+    n: runs.length - 1
+  })), /*#__PURE__*/React.createElement("ol", null, runs.slice(0, -1).reverse().map(function (r, i) {
+    var _r$run_note;
+    return /*#__PURE__*/React.createElement("li", {
+      key: i
+    }, /*#__PURE__*/React.createElement(InsDot, {
+      status: r.status
+    }), /*#__PURE__*/React.createElement("span", {
+      className: "ins-history-st ins-st-".concat(r.status)
+    }, tx(INS_ST[r.status])), /*#__PURE__*/React.createElement("time", {
+      title: r.ran_at ? fmtFull(r.ran_at) : ""
+    }, insWhen(r.ran_at)), r.commit && /*#__PURE__*/React.createElement("code", {
+      className: "ins-commit"
+    }, insShort(r.commit)), /*#__PURE__*/React.createElement("span", {
+      className: "ins-history-note",
+      title: (_r$run_note = r.run_note) !== null && _r$run_note !== void 0 ? _r$run_note : ""
+    }, r.run_note));
+  })))));
+}
+function InsCase(_ref30) {
+  var _c$status, _c$steps3;
+  var c = _ref30.c,
+    open = _ref30.open,
+    onToggle = _ref30.onToggle,
+    q = _ref30.q,
+    focus = _ref30.focus,
+    hand = _ref30.hand;
+  var st = insStatus(c);
   return /*#__PURE__*/React.createElement("li", {
     id: "ins-case-".concat(c.id),
     className: "ins-case".concat(open ? " open" : "").concat(focus ? " focus" : "")
@@ -3087,7 +4088,7 @@ function InsCase(_ref17) {
     "aria-expanded": open,
     onClick: onToggle
   }, /*#__PURE__*/React.createElement(InsDot, {
-    status: c.status
+    status: (_c$status = c.status) !== null && _c$status !== void 0 ? _c$status : st
   }), /*#__PURE__*/React.createElement("code", {
     className: "ins-id"
   }, c.id), /*#__PURE__*/React.createElement("span", {
@@ -3095,7 +4096,9 @@ function InsCase(_ref17) {
   }, /*#__PURE__*/React.createElement(InsMark, {
     text: c.title,
     q: q
-  })), c.type && /*#__PURE__*/React.createElement("span", {
+  })), /*#__PURE__*/React.createElement(InsTrendTag, {
+    c: c
+  }), c.type && /*#__PURE__*/React.createElement("span", {
     className: "ins-type"
   }, tx(c.type)), /*#__PURE__*/React.createElement(InsPrio, {
     p: c.priority
@@ -3114,43 +4117,112 @@ function InsCase(_ref17) {
     }, "\u2192 ", s.expected));
   })), c.expected && /*#__PURE__*/React.createElement("p", null, /*#__PURE__*/React.createElement("em", null, tx("Expected")), c.expected), c.note && /*#__PURE__*/React.createElement("p", {
     className: "ins-note"
-  }, /*#__PURE__*/React.createElement("em", null, tx("Note")), c.note), /*#__PURE__*/React.createElement("p", {
-    className: "wk-muted"
-  }, tx("Status"), ": ", tx(INS_ST[insStatus(c)]), c.source ? " \xB7 ".concat(c.source) : "")));
+  }, /*#__PURE__*/React.createElement("em", null, tx("Note")), c.note), /*#__PURE__*/React.createElement(InsRun, {
+    c: c
+  }), c.automated && /*#__PURE__*/React.createElement("p", {
+    className: "ins-auto"
+  }, /*#__PURE__*/React.createElement("em", null, tx("Automated test")), /*#__PURE__*/React.createElement("code", {
+    title: c.automated_at ? fmtFull(c.automated_at) : ""
+  }, c.automated)), hand && /*#__PURE__*/React.createElement("div", {
+    className: "ins-case-foot"
+  }, st === "pass" && !c.automated && /*#__PURE__*/React.createElement(InsAsk, {
+    text: function text() {
+      return hand.automate([c]);
+    },
+    track: hand.track("automate", [c]),
+    label: tx("Automate this test"),
+    ico: "tasks",
+    tip: tx("Put a prompt in the chat box that has the agent turn this case into an automated test")
+  }), /*#__PURE__*/React.createElement(InsAsk, {
+    text: function text() {
+      return hand.run([c]);
+    },
+    track: hand.track("run", [c]),
+    ico: st === "untested" ? "comment" : "refresh",
+    label: tx(st === "untested" ? "Add to chat" : "Run again")
+  }))));
 }
-function InsCases(_ref18) {
-  var topic = _ref18.topic,
-    focus = _ref18.focus;
+
+/** The prompts of a topic, bound to where its cases live and the picked environment. */
+function useInsHand(topic, env, mr) {
+  var _React$useContext3 = React.useContext(InsCtx),
+    dir = _React$useContext3.dir;
+  var o = {
+    file: insCaseFile(topic, dir),
+    dir: dir,
+    env: env.current,
+    mr: mr
+  };
+  return {
+    run: function run(list) {
+      return insRunPrompt(topic, list, o);
+    },
+    automate: function automate(list) {
+      return insAutomatePrompt(topic, list, o);
+    },
+    write: function write(rows) {
+      return insWritePrompt(topic, rows, o);
+    },
+    track: function track(kind, list) {
+      return {
+        dir: dir,
+        slug: topic.slug,
+        kind: kind,
+        ids: list.map(function (x) {
+          var _x$req$id, _x$req;
+          return (_x$req$id = (_x$req = x.req) === null || _x$req === void 0 ? void 0 : _x$req.id) !== null && _x$req$id !== void 0 ? _x$req$id : x.id;
+        })
+      };
+    }
+  };
+}
+function InsCases(_ref31) {
+  var _ctx$head2, _env$current;
+  var topic = _ref31.topic,
+    focus = _ref31.focus;
+  var ctx = React.useContext(InsCtx);
+  var env = useInsEnv(ctx.project, ctx.envs);
+  var hand = useInsHand(topic, env);
   var unusedDays = insUnused(topic);
-  var _useState13 = useState(!unusedDays || !!focus),
-    _useState14 = _slicedToArray(_useState13, 2),
-    show = _useState14[0],
-    setShow = _useState14[1];
-  var _useState15 = useState(""),
-    _useState16 = _slicedToArray(_useState15, 2),
-    q = _useState16[0],
-    setQ = _useState16[1];
-  var _useState17 = useState([]),
-    _useState18 = _slicedToArray(_useState17, 2),
-    st = _useState18[0],
-    setSt = _useState18[1],
-    _useState19 = useState([]),
-    _useState20 = _slicedToArray(_useState19, 2),
-    prio = _useState20[0],
-    setPrio = _useState20[1],
-    _useState21 = useState([]),
-    _useState22 = _slicedToArray(_useState21, 2),
-    type = _useState22[0],
-    setType = _useState22[1];
-  var _useState23 = useState(function () {
+  var _useState27 = useState(!unusedDays || !!focus),
+    _useState28 = _slicedToArray(_useState27, 2),
+    show = _useState28[0],
+    setShow = _useState28[1];
+  var _useState29 = useState(""),
+    _useState30 = _slicedToArray(_useState29, 2),
+    q = _useState30[0],
+    setQ = _useState30[1];
+  var _useState31 = useState([]),
+    _useState32 = _slicedToArray(_useState31, 2),
+    st = _useState32[0],
+    setSt = _useState32[1],
+    _useState33 = useState([]),
+    _useState34 = _slicedToArray(_useState33, 2),
+    prio = _useState34[0],
+    setPrio = _useState34[1],
+    _useState35 = useState([]),
+    _useState36 = _slicedToArray(_useState35, 2),
+    type = _useState36[0],
+    setType = _useState36[1];
+  var _useState37 = useState(""),
+    _useState38 = _slicedToArray(_useState37, 2),
+    flag = _useState38[0],
+    setFlag = _useState38[1];
+  var _useState39 = useState(function () {
       return new Set(focus ? [focus] : []);
     }),
-    _useState24 = _slicedToArray(_useState23, 2),
-    open = _useState24[0],
-    setOpen = _useState24[1];
+    _useState40 = _slicedToArray(_useState39, 2),
+    open = _useState40[0],
+    setOpen = _useState40[1];
   var needle = q.trim().toLowerCase();
+  var staleOf = function staleOf(c) {
+    var _ctx$head;
+    return insFreshness(c, (_ctx$head = ctx.head) === null || _ctx$head === void 0 ? void 0 : _ctx$head.sha) === "stale";
+  };
+  var nStale = topic.cases.filter(staleOf).length,
+    nTrend = topic.cases.filter(insTrend).length;
   var shown = topic.cases.filter(function (c) {
-    return (!st.length || st.includes(insStatus(c))) && (!prio.length || prio.includes(c.priority)) && (!type.length || type.includes(c.type)) && insHas(needle, c.id, c.title, insReqIds(c).join(" "));
+    return (!st.length || st.includes(insStatus(c))) && (!prio.length || prio.includes(c.priority)) && (!type.length || type.includes(c.type)) && (flag !== "stale" || staleOf(c)) && (flag !== "trend" || insTrend(c)) && insHas(needle, c.id, c.title, insReqIds(c).join(" "));
   });
   var reqText = useMemo(function () {
     return new Map(topic.reqs.map(function (r) {
@@ -3202,6 +4274,32 @@ function InsCases(_ref18) {
       return n;
     });
   };
+  var flagChip = function flagChip(k, n, icon, label, tip) {
+    return (n > 0 || flag === k) && /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      className: "wk-chip ins-flag".concat(flag === k ? " on" : ""),
+      "aria-pressed": flag === k,
+      title: tip,
+      onClick: function onClick() {
+        return setFlag(function (f) {
+          return f === k ? "" : k;
+        });
+      }
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: icon,
+      size: 14
+    }), label, /*#__PURE__*/React.createElement("span", {
+      className: "ins-flag-n"
+    }, n));
+  };
+  var passing = shown.filter(function (c) {
+    return insStatus(c) === "pass" && !c.automated;
+  });
+  var report = {
+    heading: undefined,
+    commit: (_ctx$head2 = ctx.head) === null || _ctx$head2 === void 0 ? void 0 : _ctx$head2.sha,
+    env: (_env$current = env.current) === null || _env$current === void 0 ? void 0 : _env$current.name
+  };
   if (!topic.cases.length) return /*#__PURE__*/React.createElement(Empty, {
     icon: "tasks",
     title: "No test cases in this topic"
@@ -3225,7 +4323,16 @@ function InsCases(_ref18) {
       onClick: function onClick() {
         return setShow(true);
       }
-    }, tx("Show anyway")), /*#__PURE__*/React.createElement(InsCopy, {
+    }, tx("Show anyway")), /*#__PURE__*/React.createElement(InsAsk, {
+      primary: true,
+      text: function text() {
+        return hand.run(topic.cases);
+      },
+      track: hand.track("run", topic.cases),
+      label: tx("Have the agent run all {n}", {
+        n: topic.cases.length
+      })
+    }), /*#__PURE__*/React.createElement(InsCopy, {
       text: insChecklist(topic, topic.cases),
       label: tx("Copy as checklist")
     }))));
@@ -3269,18 +4376,73 @@ function InsCases(_ref18) {
     selected: type,
     onChange: setType,
     searchable: false
-  }), /*#__PURE__*/React.createElement("span", {
+  }), flagChip("stale", nStale, "commit", tx("Older commit"), tx("Cases whose last run was on another commit than the checkout")), flagChip("trend", nTrend, "alert", tx("Unstable"), tx("Regressed or flaky"))), /*#__PURE__*/React.createElement("div", {
+    className: "ins-actions"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "wk-muted ins-count"
+  }, tx("{n} of {total} cases", {
+    n: shown.length,
+    total: topic.cases.length
+  })), /*#__PURE__*/React.createElement("span", {
     className: "ins-grow"
-  }), /*#__PURE__*/React.createElement(InsCopy, {
-    text: insChecklist(topic, shown),
-    label: tx("Copy {n} as checklist", {
+  }), /*#__PURE__*/React.createElement(InsEnvPicker, {
+    env: env
+  }), shown.length > 0 && /*#__PURE__*/React.createElement(InsAsk, {
+    primary: true,
+    text: function text() {
+      return hand.run(shown);
+    },
+    track: hand.track("run", shown),
+    label: tx("Add {n} to chat", {
       n: shown.length
     })
-  })), groups.map(function (_ref19) {
+  }), /*#__PURE__*/React.createElement(InsMore, {
+    items: [{
+      icon: "tasks",
+      label: tx("Copy {n} as checklist", {
+        n: shown.length
+      }),
+      run: function run() {
+        return insCopied(insChecklist(topic, shown));
+      }
+    }, {
+      icon: "file",
+      label: tx("Copy QC report of {n}", {
+        n: shown.length
+      }),
+      run: function run() {
+        return insCopied(insReport(topic, shown, report));
+      }
+    }, passing.length > 0 && {
+      icon: "commit",
+      label: tx("Automate {n} passing cases", {
+        n: passing.length
+      }),
+      run: function () {
+        var _run = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee3() {
+          var _t4;
+          return _regenerator().w(function (_context3) {
+            while (1) switch (_context3.n) {
+              case 0:
+                _t4 = insSent;
+                _context3.n = 1;
+                return insHand(hand.automate(passing), hand.track("automate", passing));
+              case 1:
+                return _context3.a(2, _t4(_context3.v));
+            }
+          }, _callee3);
+        }));
+        function run() {
+          return _run.apply(this, arguments);
+        }
+        return run;
+      }()
+    }]
+  })), groups.map(function (_ref32) {
     var _reqText$get, _reqText$get2;
-    var _ref20 = _slicedToArray(_ref19, 2),
-      id = _ref20[0],
-      list = _ref20[1];
+    var _ref33 = _slicedToArray(_ref32, 2),
+      id = _ref33[0],
+      list = _ref33[1];
     return /*#__PURE__*/React.createElement("section", {
       key: id,
       className: "ins-group"
@@ -3291,7 +4453,17 @@ function InsCases(_ref18) {
       className: "ins-id"
     }, id || tx("No requirement")), /*#__PURE__*/React.createElement("span", null, (_reqText$get2 = reqText.get(id)) !== null && _reqText$get2 !== void 0 ? _reqText$get2 : ""), /*#__PURE__*/React.createElement("span", {
       className: "wk-group-count"
-    }, list.length)), /*#__PURE__*/React.createElement("ul", {
+    }, list.length), /*#__PURE__*/React.createElement(InsAsk, {
+      icon: true,
+      text: function text() {
+        return hand.run(list);
+      },
+      track: hand.track("run", list),
+      label: tx("Add the {n} cases of {req} to chat", {
+        n: list.length,
+        req: id || tx("No requirement")
+      })
+    })), /*#__PURE__*/React.createElement("ul", {
       className: "ins-cases"
     }, list.map(function (c) {
       return /*#__PURE__*/React.createElement(InsCase, {
@@ -3302,7 +4474,8 @@ function InsCases(_ref18) {
         focus: focus === c.id,
         onToggle: function onToggle() {
           return toggle(c.id);
-        }
+        },
+        hand: hand
       });
     })));
   }), !shown.length && /*#__PURE__*/React.createElement("p", {
@@ -3311,21 +4484,21 @@ function InsCases(_ref18) {
 }
 
 // ── Diagrams: titles first, drawn only when opened ──────────────────────────
-function InsDiagrams(_ref21) {
-  var topic = _ref21.topic,
-    focus = _ref21.focus,
-    go = _ref21.go;
+function InsDiagrams(_ref34) {
+  var topic = _ref34.topic,
+    focus = _ref34.focus,
+    go = _ref34.go;
   var Card = window._IP_Diagram;
-  var _useState25 = useState(""),
-    _useState26 = _slicedToArray(_useState25, 2),
-    q = _useState26[0],
-    setQ = _useState26[1];
-  var _useState27 = useState(function () {
+  var _useState41 = useState(""),
+    _useState42 = _slicedToArray(_useState41, 2),
+    q = _useState42[0],
+    setQ = _useState42[1];
+  var _useState43 = useState(function () {
       return new Set(focus ? [focus] : []);
     }),
-    _useState28 = _slicedToArray(_useState27, 2),
-    open = _useState28[0],
-    setOpen = _useState28[1];
+    _useState44 = _slicedToArray(_useState43, 2),
+    open = _useState44[0],
+    setOpen = _useState44[1];
   var needle = q.trim().toLowerCase();
   var reqsOf = useMemo(function () {
     var m = new Map();
@@ -3440,18 +4613,18 @@ function InsDiagrams(_ref21) {
 }
 
 // ── The source document, folded by section ───────────────────────────────────
-function InsDoc(_ref22) {
-  var topic = _ref22.topic;
-  var _useState29 = useState(""),
-    _useState30 = _slicedToArray(_useState29, 2),
-    q = _useState30[0],
-    setQ = _useState30[1];
-  var _useState31 = useState(function () {
+function InsDoc(_ref35) {
+  var topic = _ref35.topic;
+  var _useState45 = useState(""),
+    _useState46 = _slicedToArray(_useState45, 2),
+    q = _useState46[0],
+    setQ = _useState46[1];
+  var _useState47 = useState(function () {
       return new Set();
     }),
-    _useState32 = _slicedToArray(_useState31, 2),
-    open = _useState32[0],
-    setOpen = _useState32[1];
+    _useState48 = _slicedToArray(_useState47, 2),
+    open = _useState48[0],
+    setOpen = _useState48[1];
   var needle = q.trim().toLowerCase();
   if (!topic.sections.length && !topic.summary) return /*#__PURE__*/React.createElement(Empty, {
     icon: "file",
@@ -3519,11 +4692,11 @@ function InsDoc(_ref22) {
     size: 14
   }), tx(open.size ? "Collapse all" : "Expand all"))), /*#__PURE__*/React.createElement("ul", {
     className: "ins-secs"
-  }, secs.map(function (_ref23) {
+  }, secs.map(function (_ref36) {
     var _s$points2, _s$points3, _s$points4;
-    var s = _ref23.s,
-      i = _ref23.i,
-      points = _ref23.points;
+    var s = _ref36.s,
+      i = _ref36.i,
+      points = _ref36.points;
     var on = !!needle || open.has(i);
     return /*#__PURE__*/React.createElement("li", {
       key: i,
@@ -3566,20 +4739,22 @@ function InsDoc(_ref22) {
 }
 
 // ── A topic ──────────────────────────────────────────────────────────────────
-function InsDossier(_ref24) {
+function InsDossier(_ref37) {
   var _focus$tab, _focus$item;
-  var topic = _ref24.topic,
-    projectPath = _ref24.projectPath,
-    focus = _ref24.focus;
+  var topic = _ref37.topic,
+    projectPath = _ref37.projectPath,
+    focus = _ref37.focus;
+  var _React$useContext4 = React.useContext(InsCtx),
+    dir = _React$useContext4.dir;
   var first = topic.other ? "diagrams" : topic.reqs.length ? "trace" : topic.cases.length ? "cases" : topic.diagrams.length ? "diagrams" : "doc";
-  var _useState33 = useState((_focus$tab = focus === null || focus === void 0 ? void 0 : focus.tab) !== null && _focus$tab !== void 0 ? _focus$tab : first),
-    _useState34 = _slicedToArray(_useState33, 2),
-    tab = _useState34[0],
-    setTab = _useState34[1];
-  var _useState35 = useState((_focus$item = focus === null || focus === void 0 ? void 0 : focus.item) !== null && _focus$item !== void 0 ? _focus$item : null),
-    _useState36 = _slicedToArray(_useState35, 2),
-    item = _useState36[0],
-    setItem = _useState36[1];
+  var _useState49 = useState((_focus$tab = focus === null || focus === void 0 ? void 0 : focus.tab) !== null && _focus$tab !== void 0 ? _focus$tab : first),
+    _useState50 = _slicedToArray(_useState49, 2),
+    tab = _useState50[0],
+    setTab = _useState50[1];
+  var _useState51 = useState((_focus$item = focus === null || focus === void 0 ? void 0 : focus.item) !== null && _focus$item !== void 0 ? _focus$item : null),
+    _useState52 = _slicedToArray(_useState51, 2),
+    item = _useState52[0],
+    setItem = _useState52[1];
   useEffect(function () {
     if (focus) {
       var _focus$tab2, _focus$item2;
@@ -3602,6 +4777,9 @@ function InsDossier(_ref24) {
     topic: topic,
     projectPath: projectPath,
     setTab: pick
+  }), /*#__PURE__*/React.createElement(InsProgress, {
+    topic: topic,
+    dir: dir
   }), /*#__PURE__*/React.createElement("div", {
     className: "ins-tabs"
   }, /*#__PURE__*/React.createElement(Tabs, {
@@ -3628,10 +4806,10 @@ function InsDossier(_ref24) {
     topic: topic
   })));
 }
-function InsTopicPicker(_ref25) {
-  var topics = _ref25.topics,
-    topic = _ref25.topic,
-    onPick = _ref25.onPick;
+function InsTopicPicker(_ref38) {
+  var topics = _ref38.topics,
+    topic = _ref38.topic,
+    onPick = _ref38.onPick;
   var label = function label(t) {
     return t.other ? tx("Unsorted diagrams") : t.title;
   };
@@ -3642,9 +4820,9 @@ function InsTopicPicker(_ref25) {
   };
   return /*#__PURE__*/React.createElement(Popover, {
     className: "ins-picker",
-    button: function button(_ref26) {
-      var open = _ref26.open,
-        toggle = _ref26.toggle;
+    button: function button(_ref39) {
+      var open = _ref39.open,
+        toggle = _ref39.toggle;
       return /*#__PURE__*/React.createElement("button", {
         type: "button",
         className: "ins-picker-btn",
@@ -3689,17 +4867,17 @@ function InsTopicPicker(_ref25) {
     }));
   });
 }
-function CdxInsights(_ref27) {
+function CdxInsights(_ref40) {
   var _topics$find;
-  var projectPath = _ref27.projectPath;
-  var _useState37 = useState(null),
-    _useState38 = _slicedToArray(_useState37, 2),
-    res = _useState38[0],
-    setRes = _useState38[1];
-  var _useState39 = useState(null),
-    _useState40 = _slicedToArray(_useState39, 2),
-    err = _useState40[0],
-    setErr = _useState40[1];
+  var projectPath = _ref40.projectPath;
+  var _useState53 = useState(null),
+    _useState54 = _slicedToArray(_useState53, 2),
+    res = _useState54[0],
+    setRes = _useState54[1];
+  var _useState55 = useState(null),
+    _useState56 = _slicedToArray(_useState55, 2),
+    err = _useState56[0],
+    setErr = _useState56[1];
   var sig = useRef("");
   useEffect(function () {
     if (!projectPath) return undefined;
@@ -3707,23 +4885,23 @@ function CdxInsights(_ref27) {
     sig.current = "";
     // Polled, but drawn again only when a file was written: diagrams are not re-rendered every few seconds.
     var tick = /*#__PURE__*/function () {
-      var _ref28 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee() {
-        var r, s, _e$message, _t2;
-        return _regenerator().w(function (_context) {
-          while (1) switch (_context.p = _context.n) {
+      var _ref41 = _asyncToGenerator(/*#__PURE__*/_regenerator().m(function _callee4() {
+        var r, s, _e$message, _t5;
+        return _regenerator().w(function (_context4) {
+          while (1) switch (_context4.p = _context4.n) {
             case 0:
-              _context.p = 0;
-              _context.n = 1;
+              _context4.p = 0;
+              _context4.n = 1;
               return invoke("insights_read", {
                 project: projectPath
               });
             case 1:
-              r = _context.v;
+              r = _context4.v;
               if (live) {
-                _context.n = 2;
+                _context4.n = 2;
                 break;
               }
-              return _context.a(2);
+              return _context4.a(2);
             case 2:
               s = insSignature(r);
               if (s !== sig.current) {
@@ -3731,19 +4909,19 @@ function CdxInsights(_ref27) {
                 setRes(r);
               }
               setErr(null);
-              _context.n = 4;
+              _context4.n = 4;
               break;
             case 3:
-              _context.p = 3;
-              _t2 = _context.v;
-              if (live) setErr(String((_e$message = _t2 === null || _t2 === void 0 ? void 0 : _t2.message) !== null && _e$message !== void 0 ? _e$message : _t2));
+              _context4.p = 3;
+              _t5 = _context4.v;
+              if (live) setErr(String((_e$message = _t5 === null || _t5 === void 0 ? void 0 : _t5.message) !== null && _e$message !== void 0 ? _e$message : _t5));
             case 4:
-              return _context.a(2);
+              return _context4.a(2);
           }
-        }, _callee, null, [[0, 3]]);
+        }, _callee4, null, [[0, 3]]);
       }));
       return function tick() {
-        return _ref28.apply(this, arguments);
+        return _ref41.apply(this, arguments);
       };
     }();
     tick();
@@ -3756,16 +4934,16 @@ function CdxInsights(_ref27) {
   var topics = useMemo(function () {
     return res !== null && res !== void 0 && res.exists ? insTopics(res) : [];
   }, [res]);
-  var _useState41 = useState(function () {
+  var _useState57 = useState(function () {
       return readLs(K_INS_TOPIC, null);
     }),
-    _useState42 = _slicedToArray(_useState41, 2),
-    slug = _useState42[0],
-    setSlug = _useState42[1];
-  var _useState43 = useState(null),
-    _useState44 = _slicedToArray(_useState43, 2),
-    focus = _useState44[0],
-    setFocus = _useState44[1];
+    _useState58 = _slicedToArray(_useState57, 2),
+    slug = _useState58[0],
+    setSlug = _useState58[1];
+  var _useState59 = useState(null),
+    _useState60 = _slicedToArray(_useState59, 2),
+    focus = _useState60[0],
+    setFocus = _useState60[1];
   useEffect(function () {
     var take = function take() {
       try {
@@ -3813,7 +4991,18 @@ function CdxInsights(_ref27) {
     projectPath: projectPath,
     focus: (focus === null || focus === void 0 ? void 0 : focus.slug) === topic.slug ? focus : null
   });
-  return /*#__PURE__*/React.createElement("div", {
+  var ctx = useMemo(function () {
+    var _res$dir2, _res$head2, _res$envs2;
+    return {
+      project: projectPath,
+      dir: (_res$dir2 = res === null || res === void 0 ? void 0 : res.dir) !== null && _res$dir2 !== void 0 ? _res$dir2 : "",
+      head: (_res$head2 = res === null || res === void 0 ? void 0 : res.head) !== null && _res$head2 !== void 0 ? _res$head2 : null,
+      envs: (_res$envs2 = res === null || res === void 0 ? void 0 : res.envs) !== null && _res$envs2 !== void 0 ? _res$envs2 : []
+    };
+  }, [projectPath, res]);
+  return /*#__PURE__*/React.createElement(InsCtx.Provider, {
+    value: ctx
+  }, /*#__PURE__*/React.createElement("div", {
     id: "cdx-ins",
     className: "ins"
   }, /*#__PURE__*/React.createElement("div", {
@@ -3828,7 +5017,7 @@ function CdxInsights(_ref27) {
     onPick: pick
   })), res && err && /*#__PURE__*/React.createElement(ErrorBanner, {
     message: err
-  }), body);
+  }), body));
 }
 window.__cdxPanels.register("insights", CdxInsights);
 
@@ -3836,25 +5025,26 @@ window.__cdxPanels.register("insights", CdxInsights);
 /* Work's MR page: the test cases of the Insights topic this MR touches, as a QC checklist.
    The topic comes from the local checkout of the MR's project (insights_for_repo). */
 window.__cdxPanels.slot("mr-extra", InsMrCases);
-function InsMrCases(_ref29) {
-  var _m$raw$references$ful, _m$raw;
-  var m = _ref29.m,
-    view = _ref29.view,
-    path = _ref29.path,
-    stamp = _ref29.stamp;
-  var _useState45 = useState(false),
-    _useState46 = _slicedToArray(_useState45, 2),
-    all = _useState46[0],
-    setAll = _useState46[1];
+function InsMrCases(_ref42) {
+  var _m$raw$references$ful, _m$raw, _ins$value$project, _ins$value, _ins$value2, _ins$value4;
+  var m = _ref42.m,
+    view = _ref42.view,
+    path = _ref42.path,
+    stamp = _ref42.stamp;
+  var _useState61 = useState(false),
+    _useState62 = _slicedToArray(_useState61, 2),
+    all = _useState62[0],
+    setAll = _useState62[1];
   var repo = String((_m$raw$references$ful = (_m$raw = m.raw) === null || _m$raw === void 0 || (_m$raw = _m$raw.references) === null || _m$raw === void 0 ? void 0 : _m$raw.full) !== null && _m$raw$references$ful !== void 0 ? _m$raw$references$ful : "").split("!")[0];
   var ins = useLoad(repo ? "ins-repo:".concat(repo) : "", function () {
     return invoke("insights_for_repo", {
       repo: repo
     });
   });
+  var env = useInsEnv((_ins$value$project = (_ins$value = ins.value) === null || _ins$value === void 0 ? void 0 : _ins$value.project) !== null && _ins$value$project !== void 0 ? _ins$value$project : "", (_ins$value2 = ins.value) === null || _ins$value2 === void 0 ? void 0 : _ins$value2.envs);
   var topics = useMemo(function () {
-    var _ins$value;
-    return (_ins$value = ins.value) !== null && _ins$value !== void 0 && _ins$value.exists ? insTopics(ins.value) : [];
+    var _ins$value3;
+    return (_ins$value3 = ins.value) !== null && _ins$value3 !== void 0 && _ins$value3.exists ? insTopics(ins.value) : [];
   }, [ins.value]);
   // The same request as the Changes tab, so opening it afterwards costs nothing.
   var diffs = useLoad(topics.some(function (t) {
@@ -3892,6 +5082,43 @@ function InsMrCases(_ref29) {
     word: h.words[0]
   })].filter(Boolean).join(" · ");
   var heading = "### ".concat(tx("QC checklist"), ": ").concat(t.title, " (").concat(m.key, ")");
+  // Which of these cases were tested on the MR's head commit: a push after the run makes it a rerun.
+  var fr = picked.map(function (c) {
+    return insFreshness(c, m.sha);
+  });
+  var nFresh = fr.filter(function (x) {
+      return x === "fresh";
+    }).length,
+    nNever = fr.filter(function (x) {
+      return x === "never";
+    }).length,
+    nOld = picked.length - nFresh - nNever;
+  var todo = picked.filter(function (_, i) {
+    return fr[i] !== "fresh";
+  });
+  var dir = (_ins$value4 = ins.value) === null || _ins$value4 === void 0 ? void 0 : _ins$value4.dir;
+  var o = {
+    file: insCaseFile(t, dir),
+    dir: dir,
+    env: env.current,
+    mr: {
+      key: m.key,
+      branch: m.source || "?",
+      url: m.url,
+      sha: m.sha
+    }
+  };
+  var track = function track(list) {
+    return {
+      dir: dir,
+      slug: t.slug,
+      kind: "run",
+      ids: list.map(function (c) {
+        return c.id;
+      })
+    };
+  };
+  var runList = nFresh && todo.length ? todo : picked;
   return /*#__PURE__*/React.createElement("section", {
     className: "wk-section ins-mr"
   }, /*#__PURE__*/React.createElement("h3", null, tx("Test cases from Insights"), /*#__PURE__*/React.createElement("span", {
@@ -3913,19 +5140,39 @@ function InsMrCases(_ref29) {
   }) : tx("{n} Critical and High cases of this topic, of {total}.", {
     n: picked.length,
     total: t.cases.length
-  })), /*#__PURE__*/React.createElement("ul", {
+  })), m.sha && (nNever === picked.length ? /*#__PURE__*/React.createElement("p", {
+    className: "ins-mr-fresh"
+  }, tx("None of these cases has run yet.")) : /*#__PURE__*/React.createElement("p", {
+    className: "ins-mr-fresh"
+  }, tx("Tested on this MR's head"), " ", /*#__PURE__*/React.createElement("code", {
+    className: "ins-commit"
+  }, m.sha), ": ", nFresh, "/", picked.length, nOld > 0 && /*#__PURE__*/React.createElement("span", {
+    className: "warn"
+  }, " \xB7 ", tx("{n} tested on an older commit", {
+    n: nOld
+  })), nNever > 0 && /*#__PURE__*/React.createElement("span", null, " \xB7 ", tx("{n} never run", {
+    n: nNever
+  })))), /*#__PURE__*/React.createElement("ul", {
     className: "ins-mr-list"
-  }, (all ? picked : picked.slice(0, 6)).map(function (c) {
+  }, (all ? picked : picked.slice(0, 6)).map(function (c, i) {
+    var _insLast3;
     return /*#__PURE__*/React.createElement("li", {
       key: c.id
     }, /*#__PURE__*/React.createElement(InsDot, {
-      status: c.status
+      status: insStatus(c)
     }), /*#__PURE__*/React.createElement("code", {
       className: "ins-id"
     }, c.id), /*#__PURE__*/React.createElement("span", {
       className: "ins-mr-title",
       title: c.title
-    }, c.title), /*#__PURE__*/React.createElement(InsPrio, {
+    }, c.title), fr[i] === "fresh" ? /*#__PURE__*/React.createElement(Icon, {
+      name: "check",
+      size: 12,
+      className: "ins-mr-ok"
+    }) : fr[i] !== "never" && /*#__PURE__*/React.createElement("span", {
+      className: "ins-mr-old",
+      title: tx("Tested on an older commit")
+    }, insShort((_insLast3 = insLast(c)) === null || _insLast3 === void 0 ? void 0 : _insLast3.commit) || tx("old")), /*#__PURE__*/React.createElement(InsPrio, {
       p: c.priority
     }));
   })), picked.length > 6 && /*#__PURE__*/React.createElement("button", {
@@ -3940,14 +5187,18 @@ function InsMrCases(_ref29) {
     n: picked.length - 6
   })), /*#__PURE__*/React.createElement("div", {
     className: "ins-row"
-  }, /*#__PURE__*/React.createElement(InsCopy, {
+  }, /*#__PURE__*/React.createElement(InsEnvPicker, {
+    env: env
+  }), /*#__PURE__*/React.createElement(InsAsk, {
     primary: true,
-    text: insChecklist(t, picked, heading),
-    label: tx("Copy QC checklist")
-  }), how !== "exact" && picked.length < t.cases.length && /*#__PURE__*/React.createElement(InsCopy, {
-    text: insChecklist(t, t.cases, heading),
-    label: tx("Copy all {n}", {
-      n: t.cases.length
+    text: function text() {
+      return insRunPrompt(t, runList, o);
+    },
+    track: track(runList),
+    label: runList === picked ? tx("Have the agent test {n}", {
+      n: picked.length
+    }) : tx("Have the agent test the {n} not yet tested here", {
+      n: runList.length
     })
   }), /*#__PURE__*/React.createElement("button", {
     type: "button",
@@ -3959,7 +5210,34 @@ function InsMrCases(_ref29) {
   }, /*#__PURE__*/React.createElement(Icon, {
     name: "external",
     size: 14
-  }), tx("Open in Insights"))), hits.length > 1 && /*#__PURE__*/React.createElement("p", {
+  }), tx("Open in Insights")), /*#__PURE__*/React.createElement(InsMore, {
+    items: [{
+      icon: "file",
+      label: tx("Copy QC report"),
+      run: function run() {
+        var _env$current2;
+        return insCopied(insReport(t, picked, {
+          heading: "### ".concat(tx("QC report"), ": ").concat(t.title, " (").concat(m.key, ")"),
+          commit: m.sha,
+          env: (_env$current2 = env.current) === null || _env$current2 === void 0 ? void 0 : _env$current2.name
+        }));
+      }
+    }, {
+      icon: "tasks",
+      label: tx("Copy QC checklist"),
+      run: function run() {
+        return insCopied(insChecklist(t, picked, heading));
+      }
+    }, how !== "exact" && picked.length < t.cases.length && {
+      icon: "tasks",
+      label: tx("Copy all {n}", {
+        n: t.cases.length
+      }),
+      run: function run() {
+        return insCopied(insChecklist(t, t.cases, heading));
+      }
+    }]
+  })), hits.length > 1 && /*#__PURE__*/React.createElement("p", {
     className: "wk-muted"
   }, tx("Also touches: {topics}", {
     topics: hits.slice(1).map(function (x) {

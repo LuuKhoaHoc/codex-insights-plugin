@@ -158,3 +158,89 @@
 #cdx-work .ins-prio { flex: none; display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 11px; font-weight: 500; background: var(--wk-hover); color: var(--wk-fg2); }
 #cdx-work .ins-prio-0 { background: color-mix(in srgb, var(--wk-red) 16%, transparent); color: var(--wk-red); }
 #cdx-work .ins-prio-1 { background: color-mix(in srgb, var(--wk-amber) 16%, transparent); color: var(--wk-amber); }
+
+/* Handing work to the agent, and what it wrote back */
+#cdx-ins .ins-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: -2px; }
+#cdx-ins .ins-group-head .ins-ask-mini { width: 22px; height: 22px; margin: -3px 0; color: var(--wk-fg3); }
+#cdx-ins .ins-group-head .ins-ask-mini:hover { color: var(--wk-fg); }
+#cdx-ins .ins-case-foot { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+:is(#cdx-work, #cdx-ins) .ins-done { color: var(--wk-green); }
+
+/* the last run: status in words, then the note and the evidence */
+#cdx-ins .ins-run { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border-radius: 8px; background: var(--wk-raised); }
+#cdx-ins .ins-run-fail { background: color-mix(in srgb, var(--wk-red) 10%, var(--wk-surface)); }
+#cdx-ins .ins-run-blocked { background: color-mix(in srgb, var(--wk-amber) 10%, var(--wk-surface)); }
+#cdx-ins :is(.ins-run-fail, .ins-run-blocked) :is(.ins-run-head, .ins-commit, em, summary) { color: var(--wk-fg2); }
+#cdx-ins .ins-run-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 12px; color: var(--wk-fg3); }
+#cdx-ins .ins-run-head b { font-weight: 600; color: var(--wk-fg); }
+#cdx-ins .ins-run-fail .ins-run-head b { color: var(--wk-red); }
+#cdx-ins .ins-run-blocked .ins-run-head b { color: var(--wk-amber); }
+#cdx-ins .ins-run-note { color: var(--wk-fg); text-wrap: pretty; }
+#cdx-ins .ins-run-stale { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--wk-amber); }
+#cdx-ins .ins-run-stale svg { flex: none; transform: translateY(2px); }
+:is(#cdx-work, #cdx-ins) .ins-commit { font-family: var(--wk-mono); font-size: 11px; color: var(--wk-fg2); font-variant-numeric: tabular-nums; }
+#cdx-ins .ins-history { padding-top: 6px; border-top: 1px solid var(--wk-line-soft); }
+#cdx-ins .ins-history summary { cursor: pointer; font-size: 12px; color: var(--wk-fg2); width: fit-content; }
+#cdx-ins .ins-history summary:hover { color: var(--wk-fg); }
+#cdx-ins .ins-history ol { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+#cdx-ins .ins-history li { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 4px 0; font-size: 12px; border-top: 1px solid var(--wk-line-soft); }
+#cdx-ins .ins-history-st { flex: none; font-weight: 500; color: var(--wk-fg2); }
+#cdx-ins .ins-history-st.ins-st-fail { color: var(--wk-red); }
+#cdx-ins .ins-history-st.ins-st-blocked { color: var(--wk-amber); }
+#cdx-ins .ins-history time { flex: none; color: var(--wk-fg3); font-variant-numeric: tabular-nums; }
+#cdx-ins .ins-history-note { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#cdx-ins .ins-auto code { font-family: var(--wk-mono); font-size: 12px; color: var(--wk-fg); word-break: break-all; }
+#cdx-ins .ins-trend { flex: none; display: inline-flex; align-items: center; height: 18px; padding: 0 6px; border-radius: 5px; font-size: 11px; font-weight: 500; }
+#cdx-ins .ins-trend-regressed { background: color-mix(in srgb, var(--wk-red) 16%, transparent); color: var(--wk-red); }
+#cdx-ins .ins-trend-flaky { background: color-mix(in srgb, var(--wk-amber) 16%, transparent); color: var(--wk-amber); }
+#cdx-ins .ins-flag-n { font-variant-numeric: tabular-nums; color: var(--wk-fg2); }
+#cdx-ins .ins-flag.on .ins-flag-n { color: inherit; }
+
+/* evidence: screenshots as thumbnails that open in place, text files folded */
+#cdx-ins .ins-evidence { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+#cdx-ins .ins-evidence > code, #cdx-ins .ins-evidence > a { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#cdx-ins .ins-evidence > a { color: var(--wk-link); text-underline-offset: 2px; }
+#cdx-ins .ins-evidence > a:hover { text-decoration: underline; }
+#cdx-ins .ins-shots { display: flex; flex-wrap: wrap; gap: 8px; }
+#cdx-ins .ins-shot { margin: 0; display: flex; flex-direction: column; gap: 4px; width: 132px; min-width: 0; }
+#cdx-ins .ins-shot.big { width: 100%; }
+#cdx-ins .ins-shot button { display: block; width: 100%; aspect-ratio: 16 / 10; padding: 0; border: 1px solid var(--wk-line); border-radius: 6px; overflow: hidden; background: var(--wk-surface); cursor: zoom-in; }
+#cdx-ins .ins-shot button:hover { border-color: var(--wk-line-strong); }
+#cdx-ins .ins-shot.big button { aspect-ratio: auto; cursor: zoom-out; }
+#cdx-ins .ins-shot button:focus-visible { outline: 2px solid var(--wk-accent); outline-offset: 2px; }
+#cdx-ins .ins-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+#cdx-ins .ins-shot.big img { height: auto; object-fit: contain; }
+#cdx-ins .ins-shot-none { display: grid; place-items: center; height: 100%; font-size: 11px; color: var(--wk-fg3); }
+#cdx-ins .ins-shot figcaption { font-size: 11px; color: var(--wk-fg3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#cdx-ins .ins-textfile .wk-linkbtn { display: inline-flex; align-items: center; gap: 4px; padding: 0; font-size: 12px; color: var(--wk-link); }
+#cdx-ins .ins-textfile pre { margin: 4px 0 0; max-height: 240px; overflow: auto; padding: 8px; border-radius: 6px; background: var(--wk-surface); border: 1px solid var(--wk-line); font-family: var(--wk-mono); font-size: 11.5px; line-height: 1.5; color: var(--wk-fg); white-space: pre-wrap; word-break: break-word; }
+
+/* what was handed to the agent, and how far it got */
+#cdx-ins .ins-progress { flex: none; display: flex; align-items: center; gap: 6px 10px; margin: 0 16px 10px; padding: 8px 8px 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--wk-accent) 9%, var(--wk-surface)); font-size: 12px; }
+#cdx-ins .ins-progress.done { background: color-mix(in srgb, var(--wk-green) 9%, var(--wk-surface)); }
+#cdx-ins .ins-progress > svg:first-child { flex: none; color: var(--wk-accent); }
+#cdx-ins .ins-progress.done > svg:first-child { color: var(--wk-green); }
+#cdx-ins .ins-progress-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; color: var(--wk-fg2); }
+#cdx-ins .ins-progress-text b { font-weight: 600; color: var(--wk-fg); }
+#cdx-ins .ins-progress .ins-bar { flex: 0 0 72px; }
+
+/* environments */
+:is(#cdx-work, #cdx-ins) .ins-env .wk-menu { width: min(320px, calc(100vw - 40px)); }
+:is(#cdx-work, #cdx-ins) .ins-env-row { display: flex; align-items: center; gap: 2px; }
+:is(#cdx-work, #cdx-ins) .ins-env-row .wk-menu-item { flex: 1; min-width: 0; }
+:is(#cdx-work, #cdx-ins) .ins-env-item { display: flex; flex-direction: column; min-width: 0; }
+:is(#cdx-work, #cdx-ins) .ins-env-item .wk-muted { font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#cdx-work, #cdx-ins) .ins-env-form { display: flex; flex-direction: column; gap: 10px; padding: 10px 8px 8px; border-top: 1px solid var(--wk-line); }
+:is(#cdx-work, #cdx-ins) .ins-env-form-title { font-size: 12px; font-weight: 600; color: var(--wk-fg); }
+:is(#cdx-work, #cdx-ins) .ins-env-field { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--wk-fg2); }
+:is(#cdx-work, #cdx-ins) .ins-env-form input { height: 30px; padding: 0 8px; border: 1px solid var(--wk-line-strong); border-radius: 8px; background: transparent; color: var(--wk-fg); font: inherit; font-size: 13px; }
+:is(#cdx-work, #cdx-ins) .ins-env-form input:focus-visible { outline: 2px solid var(--wk-accent); outline-offset: -1px; border-color: transparent; }
+:is(#cdx-work, #cdx-ins) .ins-env-form input::placeholder { color: var(--wk-fg3); }
+:is(#cdx-work, #cdx-ins) .ins-env-form p { margin: 0; font-size: 12px; line-height: 1.45; color: var(--wk-fg2); text-wrap: pretty; }
+:is(#cdx-work, #cdx-ins) .ins-env-form .ins-row { justify-content: flex-end; margin-top: 2px; }
+
+/* MR card: which cases were tested on the MR's head commit */
+:is(#cdx-work, #cdx-ins) .ins-mr-card > .ins-mr-fresh { font-size: 12px; color: var(--wk-fg2); }
+:is(#cdx-work, #cdx-ins) .ins-mr-fresh .warn { color: var(--wk-amber); }
+:is(#cdx-work, #cdx-ins) .ins-mr-ok { flex: none; color: var(--wk-green); }
+:is(#cdx-work, #cdx-ins) .ins-mr-old { flex: none; font-family: var(--wk-mono); font-size: 11px; color: var(--wk-amber); }

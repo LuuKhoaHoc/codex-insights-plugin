@@ -3467,6 +3467,40 @@ var ICONS = {
   list: /*#__PURE__*/React.createElement("path", {
     d: "M2.75 4h10.5M2.75 8h10.5M2.75 12h10.5"
   }),
+  server: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
+    x: "2.75",
+    y: "2.75",
+    width: "10.5",
+    height: "4.5",
+    rx: "1.25"
+  }), /*#__PURE__*/React.createElement("rect", {
+    x: "2.75",
+    y: "8.75",
+    width: "10.5",
+    height: "4.5",
+    rx: "1.25"
+  }), /*#__PURE__*/React.createElement("path", {
+    d: "M5.25 5h.01M5.25 11h.01"
+  })),
+  more: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("circle", {
+    cx: "3.5",
+    cy: "8",
+    r: "1.1",
+    fill: "currentColor",
+    stroke: "none"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "8",
+    cy: "8",
+    r: "1.1",
+    fill: "currentColor",
+    stroke: "none"
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: "12.5",
+    cy: "8",
+    r: "1.1",
+    fill: "currentColor",
+    stroke: "none"
+  })),
   board: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("rect", {
     x: "2.25",
     y: "2.75",

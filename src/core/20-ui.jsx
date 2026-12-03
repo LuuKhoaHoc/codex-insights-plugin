@@ -5,6 +5,8 @@ const ICONS = {
   mrs: <><circle cx="4" cy="3.75" r="1.75" /><circle cx="4" cy="12.25" r="1.75" /><circle cx="12" cy="12.25" r="1.75" /><path d="M4 5.5v5M12 10.5V7a2.5 2.5 0 0 0-2.5-2.5H8m1.75-1.75L8 4.5l1.75 1.75" /></>,
   pipelines: <><circle cx="3.25" cy="8" r="1.75" /><circle cx="12.75" cy="8" r="1.75" /><path d="M5 8h1.25M9.75 8H11M6.25 6.25h3.5v3.5h-3.5z" /></>,
   list: <path d="M2.75 4h10.5M2.75 8h10.5M2.75 12h10.5" />,
+  server: <><rect x="2.75" y="2.75" width="10.5" height="4.5" rx="1.25" /><rect x="2.75" y="8.75" width="10.5" height="4.5" rx="1.25" /><path d="M5.25 5h.01M5.25 11h.01" /></>,
+  more: <><circle cx="3.5" cy="8" r="1.1" fill="currentColor" stroke="none" /><circle cx="8" cy="8" r="1.1" fill="currentColor" stroke="none" /><circle cx="12.5" cy="8" r="1.1" fill="currentColor" stroke="none" /></>,
   board: <><rect x="2.25" y="2.75" width="4.5" height="10.5" rx="1.25" /><rect x="9.25" y="2.75" width="4.5" height="6.5" rx="1.25" /></>,
   timeline: <path d="M2.5 4h6M5.5 8h8M3.5 12h5" />,
   search: <><circle cx="7" cy="7" r="4.25" /><path d="m10.25 10.25 3 3" /></>,

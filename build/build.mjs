@@ -77,7 +77,7 @@ const layers = {
 const own = {
   core: ["core/10-core.js", "core/20-ui.jsx"],
   work: ["work/30-issues.jsx", "work/40-review.jsx", "work/50-page.jsx"],
-  insights: ["insights/10-model.js", "insights/20-panel.jsx", "insights/30-mr.jsx"],
+  insights: ["insights/00-i18n-vi.js", "insights/10-model.js", "insights/15-prompts.js", "insights/20-panel.jsx", "insights/30-mr.jsx"],
 };
 // Which layers to build (FEATURES=work for the Work plugin alone); core is always built.
 // Default: the features whose sources are in this checkout (a plugin repo carries one of them).

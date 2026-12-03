@@ -1,6 +1,7 @@
 // Injected into the Codex desktop renderer by controller.py (CDP). Adds two
-// rail buttons: Insights (a panel docked on the right) and Work (a full page,
-// like Codex's own Scheduled / Customize pages). Idempotent: a re-inject
+// destinations: Insights (a panel docked on the right) and Work (a full page,
+// like Codex's own Scheduled / Customize pages). Both live in the rail's ••• (Explore)
+// menu, like Codex's own Projects; pinning one there also puts it on the rail. Idempotent: a re-inject
 // disposes the old copy first. Also registered for every new document (a reload of
 // Codex's page), where it runs before <html> exists: it then waits for the DOM.
 (() => { const boot = () => {
@@ -25,6 +26,15 @@
   // The row that holds Codex's sidebar and main area: padding it makes room for Insights.
   const shellRow = () => document.querySelector('aside.app-shell-left-panel')?.parentElement ?? null;
   const visible = el => { const r = el.getBoundingClientRect(); return r.width > 100 && r.height > 100; };
+  // Pinned destinations get a rail button too; the rest only show in the ••• menu.
+  const PIN_KEY = 'cdx.rail.pinned';
+  const pins = () => { try { return JSON.parse(localStorage.getItem(PIN_KEY) || '{}') || {}; } catch { return {}; } };
+  const pinned = k => pins()[k] === true;
+  const setPinned = (k, on) => { localStorage.setItem(PIN_KEY, JSON.stringify({ ...pins(), [k]: on })); ensureButtons(); };
+  const VI = () => (document.documentElement.lang || '').toLowerCase().startsWith('vi');
+  const pinText = on => on ? (VI() ? 'Bỏ ghim khỏi thanh bên' : 'Unpin from sidebar') : (VI() ? 'Ghim vào thanh bên' : 'Pin to sidebar');
+  // Codex's ••• popover: the dialog that holds its destination rows.
+  const exploreMenu = () => [...document.querySelectorAll('[role="dialog"][data-slot="popover-content"]')].find(d => d.querySelector('[data-explore-row="destination"]:not([data-cdx])'));
 
   const css = document.createElement('style');
   css.id = 'cdx-host-css';
@@ -32,6 +42,10 @@
     /* Codex draws a rail button's selected tile on ::before and fades it in. While Work is open it is the selected page. */
     #cdx-btn-insights.cdx-on, #cdx-btn-work.cdx-on { color: var(--color-token-text-primary) !important; }
     #cdx-btn-insights.cdx-on::before, #cdx-btn-work.cdx-on::before { opacity: 1 !important; }
+    /* An unpinned row's pin shows on hover only, like Codex's own; the open destination keeps a light tile. */
+    [data-cdx][data-explore-row] .cdx-pin-off { opacity: 0; pointer-events: none; }
+    [data-cdx][data-explore-row]:hover .cdx-pin-off, [data-cdx][data-explore-row]:focus-within .cdx-pin-off { opacity: 1; pointer-events: auto; }
+    [data-cdx][data-explore-row].cdx-on { background: color-mix(in srgb, var(--color-background-secondary-ghost-hover, rgba(255,255,255,0.08)) 50%, transparent); }
     html[data-cdx-work] nav.group\\/sidebar-rail button[aria-current="page"] { color: var(--color-token-text-tertiary) !important; }
     html[data-cdx-work] nav.group\\/sidebar-rail button[aria-current="page"]:not(:hover)::before { opacity: 0 !important; }
     /* 46: above the hairline ring Codex draws over its main panel (z-index 45), below its menus and dialogs. */
@@ -56,6 +70,7 @@
 
   // ── Rail buttons ──────────────────────────────────────────────────────────
   function ensureButtons() {
+    ensureMenu();
     const nav = rail();
     if (!nav) return;
     const list = nav.querySelector('[class*="nav-list"]') || nav;
@@ -63,10 +78,11 @@
     if (!after) return;
     for (const [k, v] of Object.entries(KINDS)) {
       let btn = $(btnId(k));
+      if (!pinned(k)) { btn?.remove(); continue; }
       if (!btn) {
         btn = after.cloneNode(true);
         btn.id = btnId(k); btn.setAttribute('aria-label', v.label); btn.title = v.label;
-        for (const a of ['data-selected', 'aria-current', 'data-sidebar-destination', 'data-slate-sidebar-peek-area', 'aria-expanded']) btn.removeAttribute(a);
+        for (const a of ['data-selected', 'aria-current', 'data-sidebar-destination', 'data-slate-sidebar-peek-area', 'aria-expanded', 'aria-controls', 'aria-haspopup', 'data-state']) btn.removeAttribute(a);
         for (const t of btn.querySelectorAll('[class*="tooltip"]')) t.remove();
         const svg = btn.querySelector('svg');
         if (svg) {
@@ -81,15 +97,77 @@
     }
   }
 
+  // ── ••• menu rows, cloned from Codex's own (Projects) so they share its look ──
+  const setIcon = (svg, inner, attrs) => { if (!svg) return; for (const [a, val] of attrs) svg.setAttribute(a, val); svg.innerHTML = inner; };
+  const LINE = [['viewBox', '0 0 24 24'], ['fill', 'none'], ['stroke', 'currentColor'], ['stroke-width', '1.8'], ['stroke-linecap', 'round'], ['stroke-linejoin', 'round']];
+  function ensureMenu() {
+    const menu = exploreMenu();
+    if (!menu) return;
+    const native = [...menu.querySelectorAll('[data-explore-row="destination"]:not([data-cdx])')];
+    const tpl = native[0];
+    let after = native[native.length - 1];
+    if (!tpl || !after) return;
+    for (const [k, v] of Object.entries(KINDS)) {
+      let row = menu.querySelector(`[data-cdx="${k}"]`);
+      if (!row) {
+        row = tpl.cloneNode(true);
+        row.dataset.cdx = k; row.classList.remove('bg-background-secondary-ghost-hover/50');
+        const [go, pinBtn] = row.querySelectorAll('button');
+        go.id = 'cdx-row-' + k; go.removeAttribute('aria-current'); row.setAttribute('aria-labelledby', go.id);
+        const label = go.querySelector('.truncate'); if (label) label.textContent = v.label;
+        for (const svg of go.querySelectorAll('[data-leading-icon-slot] svg')) setIcon(svg, v.icon, LINE);   // constants from KINDS
+        while (row.children.length > 2) row.lastElementChild.remove();   // Codex's unread dot
+        go.onclick = e => { e.preventDefault(); e.stopPropagation(); closeMenu(menu); toggle(k); };
+        if (pinBtn) {
+          pinBtn.removeAttribute('data-state');
+          pinBtn.onclick = e => { e.preventDefault(); e.stopPropagation(); setPinned(k, !pinned(k)); };
+        }
+        // Codex moves focus to the row under the pointer: that is what paints its hover tile.
+        row.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !row.contains(document.activeElement)) go.focus({ preventScroll: true }); });
+        after.parentElement.insertBefore(row, after.nextSibling);
+      }
+      paintRow(row, k);
+      after = row;
+    }
+  }
+  // Pinned: Codex's filled pin (cloned); unpinned: the same pin drawn as an outline, shown on hover.
+  function paintRow(row, k) {
+    const on = pinned(k), pinBtn = row.querySelectorAll('button')[1];
+    if (row.classList.contains('cdx-on') !== state[k]) row.classList.toggle('cdx-on', state[k]);
+    if (!pinBtn || pinBtn.dataset.cdxPinned === String(on)) return;
+    pinBtn.dataset.cdxPinned = String(on);
+    pinBtn.parentElement.className = 'shrink-0' + (on ? '' : ' cdx-pin-off');
+    pinBtn.setAttribute('aria-label', pinText(on)); pinBtn.title = pinText(on);
+    const path = pinBtn.querySelector('path');
+    if (path) { path.setAttribute('fill', on ? 'currentColor' : 'none'); on ? path.removeAttribute('stroke') : path.setAttribute('stroke', 'currentColor'); }
+  }
+  // Radix closes the popover on Escape.
+  const closeMenu = menu => menu.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true, cancelable: true }));
+
   async function assets(el) {
     try { await invoke('load_assets', {}); return true; }
     catch (e) { const p = document.createElement('p'); p.className = 'cdx-load-error'; p.textContent = 'Could not load the panels: ' + e.message; el.replaceChildren(p); return false; }
   }
+  // Codex's chat box: the widest editor outside the panels (Insights can squeeze it to a sliver).
+  const composer = () => [...document.querySelectorAll('[contenteditable="true"]')].filter(e => !e.closest('#cdx-work, #cdx-root') && e.isConnected && e.getClientRects().length)
+    .sort((a, b) => b.getBoundingClientRect().width - a.getBoundingClientRect().width)[0] ?? null;
   function insertIntoComposer(text) {
-    const ed = [...document.querySelectorAll('[contenteditable="true"]')].find(e => !e.closest('#cdx-work, #cdx-root') && e.getBoundingClientRect().width > 200);
-    if (!ed) return;
+    const ed = composer();
+    if (!ed) return false;
     ed.focus(); document.execCommand('insertText', false, text);
+    return true;
   }
+  // For the panels: Work covers the composer, so it closes first; Insights closes too when it leaves the
+  // chat too narrow to read what was put in. Resolves false when no chat box is open.
+  const addToChat = text => new Promise(res => {
+    const wasWork = state.work;
+    if (wasWork) closeWork();
+    setTimeout(() => {
+      const ok = insertIntoComposer(text);
+      if (ok && state.insights && (composer()?.getBoundingClientRect().width ?? 0) < 280) closeInsights();
+      res(ok);
+    }, wasWork ? 60 : 0);
+  });
 
   // ── Layout: both surfaces follow Codex's own geometry ─────────────────────
   const MIN_W = 380, DEFAULT_W = 560;
@@ -200,7 +278,10 @@
   // Picking one of Codex's own pages leaves Work.
   const onRail = e => {
     const b = e.target instanceof Element ? e.target.closest('button, a') : null;
-    if (state.work && b && !b.id.startsWith('cdx-') && rail()?.contains(b) && !b.hasAttribute('aria-haspopup')) closeWork();
+    if (!state.work || !b || b.id.startsWith('cdx-')) return;
+    const row = b.closest('[data-explore-row="destination"]');
+    if (rail()?.contains(b) && !b.hasAttribute('aria-haspopup')) closeWork();
+    else if (row && !row.dataset.cdx && b === row.querySelector('button')) closeWork();
   };
   document.addEventListener('click', onRail, true);
   addEventListener('resize', relayout);
@@ -213,12 +294,13 @@
     if (padded) padded.style.removeProperty('padding-right');
     delete document.documentElement.dataset.cdxWork;
     for (const k of Object.keys(KINDS)) $(btnId(k))?.remove();
+    for (const r of document.querySelectorAll('[data-cdx][data-explore-row]')) r.remove();
     delete window.__cdxTabs;
   };
   // Work calls these: a link is about to open in Codex's browser / the page wants its full width back.
   const showBrowser = () => { state.split = true; relayout(); };
   const fullPage = () => { state.split = false; layout(); };
-  window.__cdxTabs = { invoke, dispose, toggle, showBrowser, fullPage };
+  window.__cdxTabs = { invoke, dispose, toggle, showBrowser, fullPage, addToChat };
   const obs = new MutationObserver(ensureButtons); obs.observe(document.documentElement, { childList: true, subtree: true });
   ensureButtons();
 };

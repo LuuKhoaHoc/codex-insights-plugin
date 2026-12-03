@@ -3,7 +3,11 @@
 const INS_POLL_MS = 4000;
 const K_INS_TOPIC = "cdx.ins.topic";
 const K_INS_FOCUS = "cdx.ins.focus";        // a request from Work ("open this topic on that tab")
-const INS_ST = { pass: "Passed", fail: "Failed", blocked: "Blocked", untested: "Not run" };
+const K_INS_TRACK = "cdx.ins.track";        // what was handed to the agent, per topic: { kind, ids, at }
+const K_INS_ENV = "cdx.ins.env";            // + ":<project>": the test environments saved in this browser
+const INS_TRACK_TTL = 12 * 3600e3;
+/** What the panel knows about the project open in Codex (CdxInsights provides it). */
+const InsCtx = React.createContext({ project: "", dir: "", head: null, envs: [] });
 
 const insIso = sec => (sec ? new Date(sec * 1000).toISOString() : null);
 const insDay = sec => (sec ? fmtDate(sec * 1000, true) : "");
@@ -39,6 +43,172 @@ function InsCopy({ text, label, primary }) {
     <Icon name={done ? "check" : "tasks"} size={14} />{done ? tx("Copied") : label}
   </button>;
 }
+// ── Hand work to the agent in Codex's chat box ──────────────────────────────
+/** Remembers what was handed over, so the panel can show how far the agent got (InsProgress). */
+function insTrack(dir, slug, v) {
+  const all = { ...(readLs(K_INS_TRACK, {}) ?? {}) };
+  const key = `${dir}|${slug}`;
+  if (v) all[key] = v; else delete all[key];
+  for (const [k, t] of Object.entries(all)) if (!t?.at || Date.now() - t.at > INS_TRACK_TTL) delete all[k];
+  writeLs(K_INS_TRACK, all);
+  window.dispatchEvent(new Event("cdx-ins-track"));
+}
+function useInsTrack(dir, slug) {
+  const [, bump] = useState(0);
+  useEffect(() => { const f = () => bump(x => x + 1); window.addEventListener("cdx-ins-track", f); return () => window.removeEventListener("cdx-ins-track", f); }, []);
+  const t = (readLs(K_INS_TRACK, {}) ?? {})[`${dir}|${slug}`];
+  return t && Date.now() - t.at < INS_TRACK_TTL ? t : null;
+}
+/** Puts a prompt in Codex's chat box (copies it when no chat box is open) and records `track`. */
+async function insHand(text, track) {
+  const ok = await window.__cdxTabs?.addToChat?.(text);
+  if (!ok) copyText(text);
+  if (track) insTrack(track.dir, track.slug, { kind: track.kind, ids: track.ids, at: Date.now() });
+  return ok ? "ok" : "copied";
+}
+/** A button that hands `text()` (built on click) to the agent. */
+function InsAsk({ text, label, primary, icon, track, tip, ico = "comment" }) {
+  const [st, setSt] = useState("");
+  useEffect(() => { if (!st) return undefined; const t = setTimeout(() => setSt(""), 1800); return () => clearTimeout(t); }, [st]);
+  const go = async e => { e.stopPropagation(); setSt(await insHand(text(), track)); };
+  const title = st === "copied" ? tx("No chat box open: the prompt was copied") : tip ?? tx("Put a prompt in the chat box that has the agent run these cases and write the results back");
+  if (icon) return <button type="button" className="wk-iconbtn ins-ask-mini" title={title} aria-label={label} onClick={go}><Icon name={st ? "check" : "comment"} size={13} /></button>;
+  return <button type="button" className={`wk-btn${primary ? " primary" : ""}`} title={title} onClick={go}>
+    <Icon name={st ? "check" : ico} size={14} />{st === "ok" ? tx("Added to chat") : st === "copied" ? tx("Copied") : label}
+  </button>;
+}
+/** Secondary actions behind one button. items: [{ icon, label, hint, run }], run() → a short confirmation. */
+function InsMore({ items }) {
+  const [msg, setMsg] = useState("");
+  useEffect(() => { if (!msg) return undefined; const t = setTimeout(() => setMsg(""), 1800); return () => clearTimeout(t); }, [msg]);
+  const list = items.filter(Boolean);
+  if (!list.length) return null;
+  return <Popover align="end" className="ins-more" button={({ open, toggle }) =>
+    <button type="button" className={`wk-btn${msg ? " ins-done" : ""}`} aria-expanded={open} aria-label={tx("More actions")} title={tx("More actions")} onClick={toggle}>
+      <Icon name={msg ? "check" : "more"} size={14} />{msg && <span role="status">{msg}</span>}</button>}>
+    {close => <div className="wk-menu-scroll">{list.map(it =>
+      <MenuItem key={it.label} icon={<Icon name={it.icon} size={14} />} hint={it.hint} onClick={async () => { close(); setMsg(await it.run()); }}>{it.label}</MenuItem>)}</div>}
+  </Popover>;
+}
+const insCopied = text => { copyText(text); return tx("Copied"); };
+const insSent = st => tx(st === "ok" ? "Added to chat" : "Copied");
+
+// ── Test environments: where the agent runs the cases ───────────────────────
+/** The environments of `project`: the team's (docs/insights/environments.json) and the ones saved here. */
+function useInsEnv(project, fileEnvs) {
+  const key = `${K_INS_ENV}:${project}`;
+  const load = () => readLs(key, null) ?? { list: [], pick: "" };
+  const [st, setSt] = useState(load);
+  useEffect(() => { const f = () => setSt(load()); f(); window.addEventListener("cdx-ins-env", f); return () => window.removeEventListener("cdx-ins-env", f); }, [key]);
+  const save = v => { writeLs(key, v); window.dispatchEvent(new Event("cdx-ins-env")); };
+  const team = (fileEnvs ?? []).map(e => ({ ...e, team: true }));
+  const all = [...team, ...st.list.filter(e => !team.some(t => t.name === e.name))];
+  return {
+    all, current: all.find(e => e.name === st.pick) ?? null,
+    pick: name => save({ ...st, pick: name }),
+    add: e => save({ list: [...st.list.filter(x => x.name !== e.name), e], pick: e.name }),
+    remove: name => save({ list: st.list.filter(x => x.name !== name), pick: st.pick === name ? "" : st.pick }),
+  };
+}
+function InsEnvPicker({ env }) {
+  const [form, setForm] = useState(null);
+  const cur = env.current;
+  const field = (k, label, ph, extra) => <label className="ins-env-field"><span>{tx(label)}</span>
+    <input value={form[k]} onChange={e => setForm(f => ({ ...f, [k]: e.target.value }))} placeholder={ph} spellCheck={false} autoComplete="off" {...extra} /></label>;
+  return <Popover className="ins-env" button={({ open, toggle }) =>
+    <button type="button" className={`wk-chip${cur ? " on" : ""}`} aria-expanded={open} onClick={toggle} title={tx("Where the agent runs the cases")}>
+      <Icon name="server" size={14} />{cur ? <><span className="wk-chip-key">{tx("Environment")}</span><span className="wk-chip-val">{cur.name}</span></> : tx("Environment")}
+      <Icon name="down" size={12} className="wk-chip-caret" />
+    </button>}>
+    {close => <>
+      <div className="wk-menu-title">{tx("Run the cases on")}</div>
+      <div className="wk-menu-scroll">
+        <MenuItem checked={!cur} onClick={() => { env.pick(""); close(); }}>{tx("Not specified")}</MenuItem>
+        {env.all.map(e => <div key={e.name} className="ins-env-row">
+          <MenuItem checked={cur?.name === e.name} hint={e.team ? tx("team") : null} onClick={() => { env.pick(e.name); close(); }}>
+            <span className="ins-env-item"><span>{e.name}</span>{(e.url || e.account) && <span className="wk-muted">{[e.url, e.account].filter(Boolean).join(" · ")}</span>}</span>
+          </MenuItem>
+          {!e.team && <button type="button" className="wk-iconbtn" aria-label={tx("Remove {name}", { name: e.name })} title={tx("Remove {name}", { name: e.name })} onClick={() => env.remove(e.name)}><Icon name="trash" size={13} /></button>}
+        </div>)}
+      </div>
+      {form ? <form className="ins-env-form" onSubmit={ev => {
+        ev.preventDefault();
+        if (!form.name.trim()) return;
+        env.add({ name: form.name.trim(), url: form.url.trim(), account: form.account.trim() });
+        setForm(null); close();
+      }}>
+        <div className="ins-env-form-title">{tx("Add an environment")}</div>
+        {field("name", "Name", "Staging", { autoFocus: true, required: true })}
+        {field("url", "Base URL", "https://")}
+        {field("account", "Account: an email or a role", "qa@example.com")}
+        <p className="wk-muted">{tx("Saved in this browser only. Never put a password here; the agent uses the credentials it already has.")}</p>
+        <div className="ins-row"><button type="button" className="wk-btn" onClick={() => setForm(null)}>{tx("Cancel")}</button><button type="submit" className="wk-btn primary">{tx("Save")}</button></div>
+      </form> : <div className="wk-menu-foot"><button type="button" className="wk-linkbtn" onClick={() => setForm({ name: "", url: "", account: "" })}><Icon name="plus" size={12} />{tx("Add an environment")}</button></div>}
+    </>}
+  </Popover>;
+}
+
+// ── Progress of what was handed over ────────────────────────────────────────
+function InsProgress({ topic, dir }) {
+  const t = useInsTrack(dir, topic.slug);
+  if (!t) return null;
+  const p = insProgress(topic, t);
+  const done = p.total > 0 && p.done >= p.total;
+  const n = t.kind === "run" ? { total: p.total, pass: p.pass, fail: p.fail, blocked: p.blocked, untested: p.total - p.done }
+    : { total: p.total, pass: p.done, fail: 0, blocked: 0, untested: p.total - p.done };
+  const label = {
+    run: done ? tx("The agent ran all {n} cases", { n: p.total }) : tx("The agent is running the cases: {done} of {n}", { done: p.done, n: p.total }),
+    write: done ? tx("All {n} requirements now have test cases", { n: p.total }) : tx("The agent is writing cases: {done} of {n} requirements covered", { done: p.done, n: p.total }),
+    automate: done ? tx("All {n} cases now have an automated test", { n: p.total }) : tx("The agent is automating cases: {done} of {n}", { done: p.done, n: p.total }),
+  }[t.kind];
+  const counts = t.kind === "run" ? ["pass", "fail", "blocked"].filter(k => p[k]).map(k => `${p[k]} ${tx(INS_ST[k]).toLowerCase()}`).join(" · ") : "";
+  const cases = topic.cases.filter(c => t.ids.includes(c.id));
+  return <div className={`ins-progress${done ? " done" : ""}`} role="status">
+    <Icon name={done ? "check" : "clock"} size={14} />
+    <span className="ins-progress-text"><b>{label}</b>
+      <span>{[counts, tx("handed over {time}", { time: agoLong(new Date(t.at).toISOString()) })].filter(Boolean).join(" · ")}</span></span>
+    <InsBar n={n} />
+    {done && t.kind === "run" && <InsCopy text={insReport(topic, cases)} label={tx("Copy QC report")} />}
+    <button type="button" className="wk-iconbtn" aria-label={tx("Dismiss")} title={tx("Dismiss")} onClick={() => insTrack(dir, topic.slug, null)}><Icon name="close" size={12} /></button>
+  </div>;
+}
+
+// ── Evidence: screenshots shown, logs opened in place, links in the browser ──
+const INS_IMG = /\.(png|jpe?g|gif|webp|svg)$/i;
+const INS_TXT = /\.(log|txt|json|md|csv|har|xml|html?)$/i;
+function useInsFile(path, on) {
+  const { project } = React.useContext(InsCtx);
+  return useLoad(on && project ? `ins-file:${project}:${path}` : "", () => invoke("insights_file", { project, path }));
+}
+function InsShot({ path }) {
+  const [big, setBig] = useState(false);
+  const f = useInsFile(path, true);
+  const name = insFile(path);
+  return <figure className={`ins-shot${big ? " big" : ""}`}>
+    <button type="button" aria-expanded={big} title={path} aria-label={tx(big ? "Shrink {file}" : "Enlarge {file}", { file: name })} onClick={() => setBig(b => !b)}>
+      {f.value?.data ? <img src={f.value.data} alt={name} /> : <span className="ins-shot-none">{f.error ? tx("Cannot open") : tx("Loading…")}</span>}
+    </button>
+    <figcaption title={f.error ? String(f.error) : path}>{name}</figcaption>
+  </figure>;
+}
+function InsTextFile({ path }) {
+  const [open, setOpen] = useState(false);
+  const f = useInsFile(path, open);
+  return <div className="ins-textfile">
+    <button type="button" className="wk-linkbtn" aria-expanded={open} title={path} onClick={() => setOpen(o => !o)}><Icon name="file" size={12} />{insFile(path)}</button>
+    {open && (f.error ? <p className="wk-muted">{String(f.error)}</p> : f.value ? <pre>{f.value.text}{f.value.truncated ? "\n…" : ""}</pre> : null)}
+  </div>;
+}
+function InsEvidence({ list }) {
+  if (!list.length) return null;
+  const shots = list.filter(e => !/^https?:\/\//.test(e) && INS_IMG.test(e));
+  return <div className="ins-evidence"><em>{tx("Evidence")}</em>
+    {shots.length > 0 && <div className="ins-shots">{shots.map(e => <InsShot key={e} path={e} />)}</div>}
+    {list.filter(e => !shots.includes(e)).map(e => /^https?:\/\//.test(e) ? <ExtLink key={e} href={e}>{e}</ExtLink>
+      : INS_TXT.test(e) ? <InsTextFile key={e} path={e} /> : <code key={e} title={e}>{e}</code>)}
+  </div>;
+}
+
 /** `text` with every match of `q` marked. */
 function InsMark({ text, q }) {
   if (!q) return text;
@@ -103,6 +273,9 @@ function InsHead({ topic, projectPath, setTab }) {
 
 // ── Traceability: requirement → test cases → diagrams ────────────────────────
 function InsTrace({ topic, focus, go }) {
+  const ctx = React.useContext(InsCtx);
+  const hand = useInsHand(topic, useInsEnv(ctx.project, ctx.envs));
+  const bare = topic.trace.filter(r => !r.cases.length);
   const [q, setQ] = useState("");
   const [prio, setPrio] = useState([]);
   const [gaps, setGaps] = useState("");
@@ -126,7 +299,12 @@ function InsTrace({ topic, focus, go }) {
       {prios.length > 1 && <FilterMenu icon="filter" label="Priority" options={prios} selected={prio} onChange={setPrio} searchable={false} />}
       <button type="button" className={`wk-chip${gaps === "cases" ? " on" : ""}`} onClick={() => setGaps(g => (g === "cases" ? "" : "cases"))}>{tx("No test case")}</button>
       <button type="button" className={`wk-chip${gaps === "diagrams" ? " on" : ""}`} onClick={() => setGaps(g => (g === "diagrams" ? "" : "diagrams"))}>{tx("No diagram")}</button>
-      <span className="ins-grow" /><span className="wk-muted ins-count">{tx("{n} of {total} have a related diagram", { n: withDiagrams, total: topic.reqs.length })}</span>
+    </div>
+    <div className="ins-actions">
+      <span className="wk-muted ins-count">{tx("{n} of {total} have a related diagram", { n: withDiagrams, total: topic.reqs.length })}</span>
+      <span className="ins-grow" />
+      {bare.length > 0 && <InsAsk text={() => hand.write(bare)} track={hand.track("write", bare)} label={tx("Have the agent write cases for {n}", { n: bare.length })}
+        tip={tx("Put a prompt in the chat box that has the agent write test cases for the requirements that have none")} />}
     </div>
     <ul className="ins-reqs">{rows.map(r => {
       const on = open.has(r.req.id);
@@ -143,6 +321,8 @@ function InsTrace({ topic, focus, go }) {
           {r.diagrams.length > 0 && <div className="ins-links"><h4>{tx("Related diagrams")}<span className="wk-muted" title={tx("Matched by the states, codes and routes both name.")}> · {tx("auto-matched")}</span></h4>{r.diagrams.map(f =>
             <button key={f} type="button" className="ins-link" onClick={() => go("diagrams", f)}><Icon name="timeline" size={13} /><span>{titles.get(f)}</span></button>)}</div>}
           {!r.cases.length && !r.diagrams.length && <p className="wk-muted">{tx("Nothing covers this requirement yet.")}</p>}
+          {!r.cases.length && <div className="ins-row"><InsAsk text={() => hand.write([r])} track={hand.track("write", [r])} label={tx("Have the agent write cases")}
+            tip={tx("Put a prompt in the chat box that has the agent write test cases for this requirement")} /></div>}
         </div>}
       </li>;
     })}</ul>
@@ -151,11 +331,49 @@ function InsTrace({ topic, focus, go }) {
 }
 
 // ── Test cases, grouped by requirement ───────────────────────────────────────
-function InsCase({ c, open, onToggle, q, focus }) {
+const insShort = sha => String(sha ?? "").slice(0, 8);
+const insWhen = t => (t ? agoLong(t) || String(t) : "");
+function InsTrendTag({ c }) {
+  const t = insTrend(c);
+  if (!t) return null;
+  return <span className={`ins-trend ins-trend-${t}`} title={tx(t === "flaky" ? "Passed and failed in turn over the last runs" : "Failed after passing before")}>{tx(t === "flaky" ? "Flaky" : "Regressed")}</span>;
+}
+function InsRun({ c }) {
+  const { head } = React.useContext(InsCtx);
+  const runs = insRuns(c);
+  const last = runs.at(-1);
+  if (!last) return null;
+  const stale = insFreshness(c, head?.sha) === "stale";
+  return <>
+    <div className={`ins-run ins-run-${last.status}`}>
+      <div className="ins-run-head">
+        <InsDot status={last.status} /><b>{tx(INS_ST[last.status])}</b>
+        {last.ran_at && <time title={fmtFull(last.ran_at)}>{insWhen(last.ran_at)}</time>}
+        {last.commit && <code className={`ins-commit${stale ? " stale" : ""}`} title={tx("Commit under test")}>{insShort(last.commit)}</code>}
+        {last.env && <span className="wk-muted">{last.env}</span>}
+        {last.mr && <span className="wk-muted">{last.mr}</span>}
+      </div>
+      {stale && <p className="ins-run-stale"><Icon name="alert" size={12} />{tx("Run on {commit}; the checkout is now at {head}. Run it again before trusting this result.", { commit: insShort(last.commit), head: head.sha })}</p>}
+      {last.run_note && <p className="ins-run-note">{last.run_note}</p>}
+      <InsEvidence list={insEvidenceOf(last)} />
+    {runs.length > 1 && <details className="ins-history">
+      <summary>{tx("Earlier runs ({n})", { n: runs.length - 1 })}</summary>
+      <ol>{runs.slice(0, -1).reverse().map((r, i) => <li key={i}>
+        <InsDot status={r.status} /><span className={`ins-history-st ins-st-${r.status}`}>{tx(INS_ST[r.status])}</span><time title={r.ran_at ? fmtFull(r.ran_at) : ""}>{insWhen(r.ran_at)}</time>
+        {r.commit && <code className="ins-commit">{insShort(r.commit)}</code>}
+        <span className="ins-history-note" title={r.run_note ?? ""}>{r.run_note}</span>
+      </li>)}</ol>
+    </details>}
+    </div>
+  </>;
+}
+
+function InsCase({ c, open, onToggle, q, focus, hand }) {
+  const st = insStatus(c);
   return <li id={`ins-case-${c.id}`} className={`ins-case${open ? " open" : ""}${focus ? " focus" : ""}`}>
     <button type="button" className="ins-case-head" aria-expanded={open} onClick={onToggle}>
-      <InsDot status={c.status} /><code className="ins-id">{c.id}</code><span className="ins-case-title"><InsMark text={c.title} q={q} /></span>
-      {c.type && <span className="ins-type">{tx(c.type)}</span>}<InsPrio p={c.priority} />
+      <InsDot status={c.status ?? st} /><code className="ins-id">{c.id}</code><span className="ins-case-title"><InsMark text={c.title} q={q} /></span>
+      <InsTrendTag c={c} />{c.type && <span className="ins-type">{tx(c.type)}</span>}<InsPrio p={c.priority} />
     </button>
     {open && <div className="ins-case-body">
       {c.preconditions && <p><em>{tx("Preconditions")}</em>{c.preconditions}</p>}
@@ -163,20 +381,45 @@ function InsCase({ c, open, onToggle, q, focus }) {
         <span className={/^(GET|POST|PUT|PATCH|DELETE)\s+\//.test(typeof s === "string" ? s : s.action ?? "") ? "ins-api" : ""}>{typeof s === "string" ? s : s.action}</span>{s.expected && <span className="ins-expect">→ {s.expected}</span>}</li>)}</ol>}
       {c.expected && <p><em>{tx("Expected")}</em>{c.expected}</p>}
       {c.note && <p className="ins-note"><em>{tx("Note")}</em>{c.note}</p>}
-      <p className="wk-muted">{tx("Status")}: {tx(INS_ST[insStatus(c)])}{c.source ? ` · ${c.source}` : ""}</p>
+      <InsRun c={c} />
+      {c.automated && <p className="ins-auto"><em>{tx("Automated test")}</em><code title={c.automated_at ? fmtFull(c.automated_at) : ""}>{c.automated}</code></p>}
+      {hand && <div className="ins-case-foot">
+        {st === "pass" && !c.automated && <InsAsk text={() => hand.automate([c])} track={hand.track("automate", [c])} label={tx("Automate this test")} ico="tasks"
+          tip={tx("Put a prompt in the chat box that has the agent turn this case into an automated test")} />}
+        <InsAsk text={() => hand.run([c])} track={hand.track("run", [c])} ico={st === "untested" ? "comment" : "refresh"} label={tx(st === "untested" ? "Add to chat" : "Run again")} />
+      </div>}
     </div>}
   </li>;
 }
 
+/** The prompts of a topic, bound to where its cases live and the picked environment. */
+function useInsHand(topic, env, mr) {
+  const { dir } = React.useContext(InsCtx);
+  const o = { file: insCaseFile(topic, dir), dir, env: env.current, mr };
+  return {
+    run: list => insRunPrompt(topic, list, o),
+    automate: list => insAutomatePrompt(topic, list, o),
+    write: rows => insWritePrompt(topic, rows, o),
+    track: (kind, list) => ({ dir, slug: topic.slug, kind, ids: list.map(x => x.req?.id ?? x.id) }),
+  };
+}
+
 function InsCases({ topic, focus }) {
+  const ctx = React.useContext(InsCtx);
+  const env = useInsEnv(ctx.project, ctx.envs);
+  const hand = useInsHand(topic, env);
   const unusedDays = insUnused(topic);
   const [show, setShow] = useState(!unusedDays || !!focus);
   const [q, setQ] = useState("");
   const [st, setSt] = useState([]), [prio, setPrio] = useState([]), [type, setType] = useState([]);
+  const [flag, setFlag] = useState("");
   const [open, setOpen] = useState(() => new Set(focus ? [focus] : []));
   const needle = q.trim().toLowerCase();
+  const staleOf = c => insFreshness(c, ctx.head?.sha) === "stale";
+  const nStale = topic.cases.filter(staleOf).length, nTrend = topic.cases.filter(insTrend).length;
   const shown = topic.cases.filter(c => (!st.length || st.includes(insStatus(c))) && (!prio.length || prio.includes(c.priority)) &&
-    (!type.length || type.includes(c.type)) && insHas(needle, c.id, c.title, insReqIds(c).join(" ")));
+    (!type.length || type.includes(c.type)) && (flag !== "stale" || staleOf(c)) && (flag !== "trend" || insTrend(c)) &&
+    insHas(needle, c.id, c.title, insReqIds(c).join(" ")));
   const reqText = useMemo(() => new Map(topic.reqs.map(r => [r.id, r.text])), [topic]);
   const groups = useMemo(() => {
     const m = new Map();
@@ -186,6 +429,10 @@ function InsCases({ topic, focus }) {
   const opts = (vals, label) => [...new Set(vals.filter(Boolean))].map(v => ({ value: v, label: label ? label(v) : v, count: vals.filter(x => x === v).length }));
   useEffect(() => { if (focus) setTimeout(() => document.getElementById(`ins-case-${focus}`)?.scrollIntoView({ block: "center" }), 0); }, [focus]);
   const toggle = id => setOpen(s => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  const flagChip = (k, n, icon, label, tip) => (n > 0 || flag === k) && <button type="button" className={`wk-chip ins-flag${flag === k ? " on" : ""}`} aria-pressed={flag === k} title={tip}
+    onClick={() => setFlag(f => (f === k ? "" : k))}><Icon name={icon} size={14} />{label}<span className="ins-flag-n">{n}</span></button>;
+  const passing = shown.filter(c => insStatus(c) === "pass" && !c.automated);
+  const report = { heading: undefined, commit: ctx.head?.sha, env: env.current?.name };
   if (!topic.cases.length) return <Empty icon="tasks" title="No test cases in this topic" />;
   if (!show) {
     return <div className="ins-pane"><div className="ins-unused">
@@ -193,6 +440,7 @@ function InsCases({ topic, focus }) {
       <h3>{tx("This test case set has never been run")}</h3>
       <p>{tx("{n} cases written {days} days ago, none marked passed or failed. It is folded so it does not read as current work.", { n: topic.cases.length, days: unusedDays })}</p>
       <div className="ins-row"><button type="button" className="wk-btn" onClick={() => setShow(true)}>{tx("Show anyway")}</button>
+        <InsAsk primary text={() => hand.run(topic.cases)} track={hand.track("run", topic.cases)} label={tx("Have the agent run all {n}", { n: topic.cases.length })} />
         <InsCopy text={insChecklist(topic, topic.cases)} label={tx("Copy as checklist")} /></div>
     </div></div>;
   }
@@ -202,12 +450,24 @@ function InsCases({ topic, focus }) {
       <FilterMenu icon="check" label="Status" options={opts(topic.cases.map(insStatus), v => tx(INS_ST[v]))} selected={st} onChange={setSt} searchable={false} />
       <FilterMenu icon="filter" label="Priority" options={opts(topic.cases.map(c => c.priority)).sort((a, b) => insPrioRank(a.value) - insPrioRank(b.value))} selected={prio} onChange={setPrio} searchable={false} />
       <FilterMenu icon="tag" label="Type" options={opts(topic.cases.map(c => c.type), v => tx(v))} selected={type} onChange={setType} searchable={false} />
+      {flagChip("stale", nStale, "commit", tx("Older commit"), tx("Cases whose last run was on another commit than the checkout"))}
+      {flagChip("trend", nTrend, "alert", tx("Unstable"), tx("Regressed or flaky"))}
+    </div>
+    <div className="ins-actions">
+      <span className="wk-muted ins-count">{tx("{n} of {total} cases", { n: shown.length, total: topic.cases.length })}</span>
       <span className="ins-grow" />
-      <InsCopy text={insChecklist(topic, shown)} label={tx("Copy {n} as checklist", { n: shown.length })} />
+      <InsEnvPicker env={env} />
+      {shown.length > 0 && <InsAsk primary text={() => hand.run(shown)} track={hand.track("run", shown)} label={tx("Add {n} to chat", { n: shown.length })} />}
+      <InsMore items={[
+        { icon: "tasks", label: tx("Copy {n} as checklist", { n: shown.length }), run: () => insCopied(insChecklist(topic, shown)) },
+        { icon: "file", label: tx("Copy QC report of {n}", { n: shown.length }), run: () => insCopied(insReport(topic, shown, report)) },
+        passing.length > 0 && { icon: "commit", label: tx("Automate {n} passing cases", { n: passing.length }), run: async () => insSent(await insHand(hand.automate(passing), hand.track("automate", passing))) },
+      ]} />
     </div>
     {groups.map(([id, list]) => <section key={id} className="ins-group">
-      <h4 className="ins-group-head" title={reqText.get(id) ?? ""}><code className="ins-id">{id || tx("No requirement")}</code><span>{reqText.get(id) ?? ""}</span><span className="wk-group-count">{list.length}</span></h4>
-      <ul className="ins-cases">{list.map(c => <InsCase key={c.id} c={c} q={needle} open={open.has(c.id)} focus={focus === c.id} onToggle={() => toggle(c.id)} />)}</ul>
+      <h4 className="ins-group-head" title={reqText.get(id) ?? ""}><code className="ins-id">{id || tx("No requirement")}</code><span>{reqText.get(id) ?? ""}</span><span className="wk-group-count">{list.length}</span>
+        <InsAsk icon text={() => hand.run(list)} track={hand.track("run", list)} label={tx("Add the {n} cases of {req} to chat", { n: list.length, req: id || tx("No requirement") })} /></h4>
+      <ul className="ins-cases">{list.map(c => <InsCase key={c.id} c={c} q={needle} open={open.has(c.id)} focus={focus === c.id} onToggle={() => toggle(c.id)} hand={hand} />)}</ul>
     </section>)}
     {!shown.length && <p className="wk-muted ins-none">{tx("Nothing matches these filters.")}</p>}
   </div>;
@@ -283,6 +543,7 @@ function InsDoc({ topic }) {
 
 // ── A topic ──────────────────────────────────────────────────────────────────
 function InsDossier({ topic, projectPath, focus }) {
+  const { dir } = React.useContext(InsCtx);
   const first = topic.other ? "diagrams" : topic.reqs.length ? "trace" : topic.cases.length ? "cases" : topic.diagrams.length ? "diagrams" : "doc";
   const [tab, setTab] = useState(focus?.tab ?? first);
   const [item, setItem] = useState(focus?.item ?? null);
@@ -294,6 +555,7 @@ function InsDossier({ topic, projectPath, focus }) {
     ["diagrams", "Diagrams", null, topic.diagrams.length], ["doc", "Document", null, topic.sections.length || null]];
   return <div className="ins-dossier">
     <InsHead topic={topic} projectPath={projectPath} setTab={pick} />
+    <InsProgress topic={topic} dir={dir} />
     <div className="ins-tabs"><Tabs value={tab} onChange={pick} options={tabs} /></div>
     <div className="ins-scroll">
       {tab === "trace" && <InsTrace key={`t:${item}`} topic={topic} focus={item} go={go} />}
@@ -365,14 +627,15 @@ function CdxInsights({ projectPath }) {
   else if (!res) body = err ? <ErrorBanner message={err} /> : <Skeleton rows={8} />;
   else if (!res.exists || !topic) body = <Empty icon="file" title="No insights in this project yet">{tx("Agents write them to {dir}.", { dir: res.dir })}</Empty>;
   else body = <InsDossier key={topic.slug} topic={topic} projectPath={projectPath} focus={focus?.slug === topic.slug ? focus : null} />;
-  return <div id="cdx-ins" className="ins">
+  const ctx = useMemo(() => ({ project: projectPath, dir: res?.dir ?? "", head: res?.head ?? null, envs: res?.envs ?? [] }), [projectPath, res]);
+  return <InsCtx.Provider value={ctx}><div id="cdx-ins" className="ins">
     <div className="ins-bar-top">
       <span className="ins-brand">{tx("Insights")}</span><span className="ins-sep">/</span>
       {topic && <InsTopicPicker topics={topics} topic={topic} onPick={pick} />}
     </div>
     {res && err && <ErrorBanner message={err} />}
     {body}
-  </div>;
+  </div></InsCtx.Provider>;
 }
 
 window.__cdxPanels.register("insights", CdxInsights);

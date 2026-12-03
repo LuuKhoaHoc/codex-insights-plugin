@@ -63,7 +63,13 @@ A diagram whose name does not start with `<slug>-` lands under "Unsorted diagram
 - `type`: `functional`, `edge` or `security`. `status`: `untested` (default), `pass`, `fail`, `blocked`.
 - Follow the source: reuse the spec's field names, values and messages, and when reading code use the real UI labels, routes and API fields (`source` is `path:line`). Where spec and code disagree or the source is silent, keep the case as `blocked` with a `note` naming the gap.
 - Titles and steps use the source's language.
-- When a case is run, update its `status` in place. A set older than 14 days with no case run is folded in the panel as unused.
+- When a case is run, record it right after that case, not at the end of the batch. Append a run to the case's `runs` list and keep the earlier runs: `status`, `ran_at` (ISO 8601), `commit` (short SHA of the code under test), `branch`, `run_note` (what actually happened, against `expected`), `evidence` (a list of file paths or URLs: screenshots, logs, responses), plus `mr` and `env` when the prompt names them. Copy `status`, `ran_at`, `run_note`, `evidence` and `commit` onto the case too. Leave `id`, `title`, `steps` and `expected` as written. The panel re-reads the file, shows the last run under the case, the earlier runs folded below it, and marks a case regressed (failed after a pass) or flaky (pass and fail alternating).
+- Save evidence under `docs/insights/evidence/<topic>/`, named after the case id. The panel shows images there as thumbnails and opens text files (`.log`, `.json`, `.txt`, …) in place; links open in the browser.
+- A run whose `commit` differs from the checkout's HEAD, or from an MR's head on Work's MR page, is shown as needing a rerun.
+- When a passing case gets an automated test, write its path into `automated` and the time into `automated_at`.
+- Run a case for real (UI in a browser, API over HTTP, or a test); a result inferred from reading code is not a run. A case whose precondition, account or environment is missing is `blocked`, with the missing piece in `run_note`.
+- Test environments a team shares go in `docs/insights/environments.json`: `{"environments": [{"name": "UAT", "url": "https://…", "account": "qa@…", "note": "…"}]}`. Never a password or token; the agent uses the credentials it already has.
+- The panel's "Add to chat" buttons (whole filtered list, one requirement, one case, or the MR page's checklist) put a prompt in the chat box that asks for exactly this. A set older than 14 days with no case run is folded in the panel as unused.
 
 ## Diagrams
 

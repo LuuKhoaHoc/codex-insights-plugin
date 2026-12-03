@@ -3,12 +3,16 @@
 A read-only **Insights** panel for the Codex desktop app (Linux). It docks on the right of Codex and turns the open project's `docs/insights/` folder into one dossier per topic:
 
 - **Traceability**: every requirement with its test cases and the diagrams that name the same states, codes and routes. Filter the requirements without a test case or without a diagram.
-- **Test cases**: grouped by requirement, filterable by status, priority and type, copyable as a Markdown QC checklist. A set that was never run is folded so it does not pass for current work.
+- **Test cases**: grouped by requirement, filterable by status, priority, type, runs on an older commit, and regressed or flaky cases. A set that was never run is folded so it does not pass for current work.
+- **Hand work to the agent**: buttons put a prompt in Codex's chat box (never sent on their own): run a set of cases and record each run, write cases for the requirements that have none, or turn passing cases into automated tests. A banner follows the agent's progress from the files it writes.
+- **Runs and evidence**: every run keeps its commit, so a result taken on an older commit asks for a rerun. Screenshots show as thumbnails and logs open in place; earlier runs fold under the last one.
+- **Environments**: pick where the agent runs the cases (URL and account, never a password), from `docs/insights/environments.json` or saved in the browser.
+- **QC report**: copy a Markdown table of pass/fail/blocked with notes and evidence, to paste into a merge request.
 - **Diagrams**: Mermaid, SVG, PNG, HTML and Excalidraw, drawn only when opened and cached, themed with Codex's colours.
 - **Document**: the analysis folded by section, with search.
 - **May be out of date**: the commits that changed files named after the topic since it was written (read-only `git log`).
 
-With [codex-work-plugin](https://github.com/LuuKhoaHoc/codex-work-plugin) installed too, a merge request's page lists the test cases of the topic it touches as a QC checklist.
+With [codex-work-plugin](https://github.com/LuuKhoaHoc/codex-work-plugin) installed too, a merge request's page lists the test cases of the topic it touches, shows which were tested on the MR's head commit, and hands the rest to the agent.
 
 The plugin also brings the `insights-files` skill, so the agent writes those files in the format the panel reads ([skills/insights-files/SKILL.md](skills/insights-files/SKILL.md)).
 

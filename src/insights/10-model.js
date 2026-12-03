@@ -24,7 +24,10 @@ function insReqIds(c) {
 function insSources(src) {
   return [...new Set(String(src ?? "").split(/\s*[;|\n]\s*/).map(s => s.trim()).filter(Boolean))];
 }
-const insStatus = c => (["pass", "fail", "blocked"].includes(c?.status) ? c.status : "untested");
+const INS_RAN = ["pass", "fail", "blocked"];
+const INS_ST = { pass: "Passed", fail: "Failed", blocked: "Blocked", untested: "Not run" };
+const insT = (s, v) => (typeof tx === "function" ? tx(s, v) : String(s).replace(/\{(\w+)\}/g, (_, k) => v?.[k] ?? ""));
+const insStatus = c => (INS_RAN.includes(c?.status) ? c.status : (Array.isArray(c?.runs) && insLast(c)?.status) || "untested");
 function insCount(cases) {
   const n = { total: cases.length, untested: 0, pass: 0, fail: 0, blocked: 0 };
   for (const c of cases) n[insStatus(c)]++;
@@ -129,7 +132,7 @@ function insTopics(res) {
 function insSignature(res) {
   if (!res?.exists) return `none:${res?.dir ?? ""}`;
   const part = list => (list ?? []).map(f => `${f.file}@${f.mtime ?? (f.source ?? f.data ?? "").length}`).join(",");
-  return `${res.dir}|${part(res.docs)}|${part(res.testcases)}|${part(res.diagrams)}`;
+  return `${res.dir}|${part(res.docs)}|${part(res.testcases)}|${part(res.diagrams)}|${res.head?.sha ?? ""}|${JSON.stringify(res.envs ?? [])}`;
 }
 
 /** A case set old enough to judge that nobody has run: shown folded, with why. */
@@ -187,3 +190,69 @@ function insRelated(topic, mr, files) {
 
 const INS_PRIORITY = ["Critical", "High", "Medium", "Low"];
 const insPrioRank = p => { const i = INS_PRIORITY.indexOf(p); return i < 0 ? INS_PRIORITY.length : i; };
+
+// ── Runs: what an agent wrote back after running a case ──────────────────────
+const insTime = t => { const n = Date.parse(t ?? ""); return Number.isFinite(n) ? n : 0; };
+/** Every recorded run of a case, oldest first. `runs` is the history; a case written before it existed
+    carries its one run in its own fields (status, ran_at, run_note, evidence, commit). */
+function insRuns(c) {
+  const list = Array.isArray(c?.runs) ? c.runs.filter(r => r && INS_RAN.includes(r.status)) : [];
+  if (list.length) return list.slice().sort((a, b) => insTime(a.ran_at) - insTime(b.ran_at));
+  return INS_RAN.includes(c?.status) && (c.ran_at || c.run_note)
+    ? [{ status: c.status, ran_at: c.ran_at, run_note: c.run_note, evidence: c.evidence, commit: c.commit, branch: c.branch, mr: c.mr, env: c.env }] : [];
+}
+function insLast(c) { return insRuns(c).at(-1) ?? null; }
+const insEvidenceOf = r => (Array.isArray(r?.evidence) ? r.evidence : r?.evidence ? [r.evidence] : []).map(String).filter(Boolean);
+
+/** "regressed": the last run failed after a pass; "flaky": pass and fail keep trading places. */
+function insTrend(c) {
+  const s = insRuns(c).map(r => r.status).filter(x => x !== "blocked").slice(-6);
+  let flips = 0;
+  for (let i = 1; i < s.length; i++) if (s[i] !== s[i - 1]) flips++;
+  if (flips >= 2) return "flaky";
+  return flips === 1 && s.at(-1) === "fail" ? "regressed" : null;
+}
+
+/** Two SHAs name one commit when the shorter (7+ characters) starts the longer. */
+function insSameCommit(a, b) {
+  a = String(a ?? "").toLowerCase(); b = String(b ?? "").toLowerCase();
+  const n = Math.min(a.length, b.length);
+  return n >= 7 && a.slice(0, n) === b.slice(0, n);
+}
+/** The last run against the code at `sha`: "fresh" (that commit), "stale" (another), "unknown" (no commit recorded), "never". */
+function insFreshness(c, sha) {
+  const r = insLast(c);
+  if (!r) return "never";
+  if (!r.commit || !sha) return "unknown";
+  return insSameCommit(r.commit, sha) ? "fresh" : "stale";
+}
+
+/** How far the agent got with what the panel handed it at `track.at` (ms): cases run since, requirements
+    that now have cases, or cases that now name an automated test. */
+function insProgress(topic, track) {
+  const ids = new Set(track.ids ?? []);
+  if (track.kind === "write") return { total: ids.size, done: topic.trace.filter(r => ids.has(r.req.id) && r.cases.length).length };
+  const cases = topic.cases.filter(c => ids.has(c.id));
+  if (track.kind === "automate") return { total: ids.size, done: cases.filter(c => c.automated).length };
+  const ran = insCount(cases.filter(c => insTime(insLast(c)?.ran_at) >= track.at - 5000));
+  return { total: ids.size, done: ran.total, pass: ran.pass, fail: ran.fail, blocked: ran.blocked };
+}
+
+/** Markdown QC report of `cases` as they stand: the counts, then each case with its last run. */
+function insReport(topic, cases, o = {}) {
+  const n = insCount(cases);
+  const cell = s => String(s ?? "").replace(/\|/g, "\\|").replace(/\s*\n\s*/g, " ").trim();
+  const when = t => String(t ?? "").slice(0, 16).replace("T", " ");
+  const rows = cases.map(c => {
+    const r = insLast(c);
+    const ran = r ? [when(r.ran_at), r.commit && `\`${String(r.commit).slice(0, 8)}\``, r.env].filter(Boolean).join(" · ") : "";
+    return `| ${cell(c.id)} ${cell(c.title)} | ${insT(INS_ST[insStatus(c)])} | ${cell(ran)} | ${cell(r?.run_note)} | ${insEvidenceOf(r).map(cell).join("<br>")} |`;
+  });
+  const counts = ["pass", "fail", "blocked", "untested"].map(k => `${insT(INS_ST[k])}: ${n[k]}`).join(" · ");
+  return [
+    o.heading ?? `### ${insT("QC report")}: ${topic.title || topic.slug}`, "",
+    `${counts} · ${insT("Total")}: ${n.total}`,
+    [o.commit && `${insT("Commit")}: \`${o.commit}\``, o.env && `${insT("Environment")}: ${o.env}`].filter(Boolean).join(" · "), "",
+    `| ${insT("Case")} | ${insT("Result")} | ${insT("Run")} | ${insT("Note")} | ${insT("Evidence")} |`, "|---|---|---|---|---|", ...rows, "",
+  ].filter((l, i, a) => l !== "" || a[i - 1] !== "").join("\n");
+}
