@@ -11,8 +11,10 @@ share="${XDG_DATA_HOME:-$HOME/.local/share}/codex-panels"
 unit_dir="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 flags="${XDG_CONFIG_HOME:-$HOME/.config}/codex-flags.conf"
 
-command -v python3 >/dev/null || { echo "python3 is required" >&2; exit 1; }
-python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))' || { echo "python3 >= 3.11 is required (tomllib)" >&2; exit 1; }
+# The system Python, not whatever virtualenv this shell has active: the service outlives it.
+py="$(PATH=/usr/local/bin:/usr/bin:/bin command -v python3 || command -v python3 || true)"
+[[ -n "$py" ]] || { echo "python3 is required" >&2; exit 1; }
+"$py" -c 'import sys; sys.exit(sys.version_info < (3, 11))' || { echo "python3 >= 3.11 is required (tomllib)" >&2; exit 1; }
 
 # 1. The launcher: one copy shared by every codex-panels plugin; it picks the newest runtime itself.
 mkdir -p "$share"
@@ -35,7 +37,7 @@ After=graphical-session.target
 
 [Service]
 Environment=CODEX_CDP_PORT=$PORT
-ExecStart=$(command -v python3) $share/launcher.py
+ExecStart=$py $share/launcher.py
 Restart=always
 RestartSec=3
 
